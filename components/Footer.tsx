@@ -1,0 +1,179 @@
+import Link from "next/link";
+import socialMedia from "@content/socialMedia";
+import siteConfig from "@content/siteConfig";
+import { navigationRoutes } from "../utils/utils";
+import { motion } from "framer-motion";
+
+import Logo from "@components/SVG/Logo";
+
+export default function Footer() {
+  const navLinks = navigationRoutes.slice(0, 3);
+  const moreLinks = navigationRoutes.slice(3);
+
+  return (
+    <footer className="w-screen font-inter print:hidden border-t border-gray-200 dark:border-neutral-700 mt-20 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16">
+        {/* ── Top: Brand ── */}
+        <div className="mb-10">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <div className="flex items-center gap-3 mb-2">
+              <Logo className="w-8 h-8 text-black dark:text-white" />
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+                {siteConfig.person.name}
+              </h3>
+            </div>
+            <p className="text-sm text-gray-600 dark:text-gray-400 mb-2 leading-relaxed max-w-md">
+              {siteConfig.footer.description}
+            </p>
+          </motion.div>
+        </div>
+
+        {/* ── Divider ── */}
+        <div className="h-px bg-gray-200 dark:bg-neutral-700 mb-10" />
+
+        {/* ── Links grid ── */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-x-12 gap-y-8 mb-10">
+          {/* Navigation */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+          >
+            <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-gray-500 dark:text-gray-500 mb-3 block">
+              Navigation
+            </span>
+            <div className="divide-y divide-gray-200 dark:divide-neutral-700">
+              {navLinks.map((text, i) => (
+                <FooterLink
+                  key={i}
+                  href={`/${text}`}
+                  text={text}
+                  isExternal={false}
+                />
+              ))}
+            </div>
+          </motion.div>
+
+          {/* More */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.15 }}
+          >
+            <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-gray-500 dark:text-gray-500 mb-3 block">
+              More
+            </span>
+            <div className="divide-y divide-gray-200 dark:divide-neutral-700">
+              {moreLinks.map((route, i) => (
+                <FooterLink
+                  key={i}
+                  href={`/${route}`}
+                  text={route === "rss" ? "RSS" : route}
+                  isExternal={false}
+                />
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Connect */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+          >
+            <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-gray-500 dark:text-gray-500 mb-3 block">
+              Connect
+            </span>
+            <div className="divide-y divide-gray-200 dark:divide-neutral-700">
+              {[
+                { title: "LinkedIn", url: "https://www.linkedin.com/in/adityak11" },
+                { title: "GitHub", url: "https://github.com/AdityaKrishnamurthy" },
+                { title: "Discord", url: "https://discord.com/users/667330592114868225" },
+                { title: "Twitter", url: "https://x.com/CrescendoFluffy" },
+              ].map((platform, i) => (
+                <FooterLink
+                  key={i}
+                  href={platform.url}
+                  text={platform.title}
+                  isExternal={true}
+                />
+              ))}
+            </div>
+          </motion.div>
+        </div>
+
+        {/* ── Bottom bar ── */}
+        <div className="h-px bg-gray-200 dark:bg-neutral-700 mb-8" />
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+        >
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400">
+              © {new Date().getFullYear()} Aditya K
+            </span>
+            <span className="text-gray-300 dark:text-gray-700 text-xs hidden sm:inline">
+              ·
+            </span>
+            <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-gray-500 dark:text-gray-500">
+              Built with{" "}
+              <Link
+                href="https://nextjs.org"
+                target="_blank"
+                rel="noreferrer"
+                className="text-neutral-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+              >
+                Next.js
+              </Link>{" "}
+              &{" "}
+              <Link
+                href="https://vercel.com"
+                target="_blank"
+                rel="noreferrer"
+                className="text-neutral-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+              >
+                Vercel
+              </Link>
+            </span>
+          </div>
+        </motion.div>
+      </div>
+    </footer>
+  );
+}
+
+function FooterLink({
+  href,
+  text,
+  isExternal,
+}: {
+  href: string;
+  text: string;
+  isExternal: boolean;
+}) {
+  return (
+    <Link
+      href={href}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
+      className="flex items-center justify-between py-2.5 group text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors capitalize"
+    >
+      <span className="relative">
+        <span className="absolute bottom-0 left-0 h-px w-0 group-hover:w-full bg-current transition-all duration-300" />
+        {text}
+      </span>
+      <span className="opacity-0 group-hover:opacity-100 transition-opacity text-xs">
+        {isExternal ? "↗" : "→"}
+      </span>
+    </Link>
+  );
+}
