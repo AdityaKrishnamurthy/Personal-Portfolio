@@ -1,0 +1,26 @@
+/**
+ * @type {import('next').NextConfig}
+ */
+
+const withPWA = require("next-pwa")({
+  dest: "public",
+  register: true,
+  skipWaiting: true,
+  disable: process.env.NODE_ENV === "development",
+  publicExcludes: ["!resume.pdf"],
+});
+
+module.exports = withPWA({
+  reactStrictMode: true,
+  images: {
+    domains: [
+      "images.unsplash.com",
+      "res.cloudinary.com",
+      "imgur.com",
+      "i.imgur.com",
+    ],
+  },
+  typescript: {
+    ignoreBuildErrors: false,
+  },
+});
