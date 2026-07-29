@@ -47,12 +47,8 @@ The application aggregates real-time metrics and services through serverless API
 - **Environment Keys**: Managed via `NEXT_PUBLIC_YOUR_SERVICE_ID`, `NEXT_PUBLIC_YOUR_TEMPLATE_ID`, and `NEXT_PUBLIC_YOUR_USER_ID`.
 
 ### 5. Google Drive Certificate Hosting
-- **Data File**: `content/utilitiesData.ts`
-- **Details**: Embeds verified credential credentials and direct preview modal links hosted on Google Drive for academic and professional certifications.
-
-### 6. Supabase SDK
-- **Dependencies**: `@supabase/supabase-js`
-- **Details**: Integrated into project infrastructure for optional backend database queries and analytics tracking.
+- **Data File**: `lib/portfolioData.ts`
+- **Details**: Embeds verified credential credentials and direct preview links for academic and professional certifications.
 
 ---
 
@@ -72,6 +68,8 @@ The application aggregates real-time metrics and services through serverless API
 │   ├── siteConfig.ts     # Global site settings & profile links
 │   ├── skillsData.ts     # Tech stack categories & icons
 │   └── utilitiesData.ts  # Workstation tools & certificates data
+├── lib/                  # Data layer and API helper utilities
+│   └── portfolioData.ts  # Portfolio projects and certificates data
 ├── pages/                # Next.js page routes
 │   ├── api/stats/        # Internal API routes fetching external metrics
 │   ├── certificates.tsx  # Verified certificates showcase
@@ -79,7 +77,6 @@ The application aggregates real-time metrics and services through serverless API
 │   ├── projects.tsx      # Full-stack & ML projects showcase
 │   ├── stats.tsx         # Live developer statistics dashboard
 │   └── utilities.tsx     # Hardware, software, and tools list
-├── plans/                # Implementation plans and PLANS.md tracker
 ├── public/               # Static assets (images, icons, manifest)
 └── styles/               # Global CSS & Tailwind imports
 ```
@@ -95,10 +92,6 @@ To run API integrations locally, create a `.env.local` file in the root director
 NEXT_PUBLIC_YOUR_SERVICE_ID=your_service_id
 NEXT_PUBLIC_YOUR_TEMPLATE_ID=your_template_id
 NEXT_PUBLIC_YOUR_USER_ID=your_public_key
-
-# Supabase (Optional)
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
 ---

@@ -79,9 +79,9 @@ function LeetCodeDiffBadge({
   color: string;
 }) {
   return (
-    <div className="flex flex-col items-center gap-1 p-4 bg-white dark:bg-darkSecondary border border-gray-200 dark:border-neutral-700">
-      <span className={`text-2xl font-black ${color}`}>{count ?? "—"}</span>
-      <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-gray-500 dark:text-gray-500">
+    <div className="flex flex-col items-center justify-center gap-1 p-5 bg-white dark:bg-darkSecondary rounded-xl border border-gray-200 dark:border-neutral-800 shadow-sm h-full">
+      <span className={`text-2xl sm:text-3xl font-black ${color}`}>{count ?? "—"}</span>
+      <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-gray-500 dark:text-gray-400 text-center">
         {label}
       </span>
     </div>
@@ -143,10 +143,12 @@ export default function Stats() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}
-            className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-px bg-gray-200 dark:bg-darkSecondary border border-gray-200 dark:border-darkSecondary mb-12"
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-12"
           >
             {githubStats.map((stat, index) => (
-              <StatsCard key={index} title={stat.title} value={stat.value} />
+              <div key={index} className={index === 4 ? "col-span-2 sm:col-span-1" : ""}>
+                <StatsCard title={stat.title} value={stat.value} />
+              </div>
             ))}
           </motion.div>
 
@@ -186,7 +188,7 @@ export default function Stats() {
           />
 
           {/* Solved counts & Global Rank */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-px bg-gray-200 dark:bg-darkSecondary border border-gray-200 dark:border-darkSecondary mb-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-6">
             <LeetCodeDiffBadge
               label="Total Solved"
               count={leetcode?.totalSolved ?? null}
@@ -207,11 +209,13 @@ export default function Stats() {
               count={leetcode?.hardSolved ?? null}
               color="text-red-600 dark:text-red-400"
             />
-            <LeetCodeDiffBadge
-              label="Global Rank"
-              count={leetcode?.ranking ?? null}
-              color="text-blue-600 dark:text-blue-400"
-            />
+            <div className="col-span-2 sm:col-span-1">
+              <LeetCodeDiffBadge
+                label="Global Rank"
+                count={leetcode?.ranking ?? null}
+                color="text-blue-600 dark:text-blue-400"
+              />
+            </div>
           </div>
 
           <div className="mt-4 flex justify-end">

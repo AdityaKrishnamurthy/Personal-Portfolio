@@ -3,7 +3,7 @@ import Image from "next/image";
 import PageHeader from "@components/PageHeader";
 import pageMeta from "@content/meta";
 import { CertificateType } from "@lib/types";
-import { getCertificates } from "@lib/supabase";
+import { getCertificates } from "@lib/portfolioData";
 import CreateAnIssue from "@components/CreateAnIssue";
 import { motion } from "framer-motion";
 import { FiExternalLink } from "react-icons/fi";

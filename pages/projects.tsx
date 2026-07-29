@@ -3,7 +3,7 @@ import Project from "@components/Project";
 import Metadata from "@components/MetaData";
 import PageHeader from "@components/PageHeader";
 import pageMeta from "@content/meta";
-import { getProjects } from "@lib/supabase";
+import { getProjects } from "@lib/portfolioData";
 import { ProjectType } from "@lib/types";
 import CreateAnIssue from "@components/CreateAnIssue";
 import { motion } from "framer-motion";

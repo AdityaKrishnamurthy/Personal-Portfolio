@@ -23,6 +23,27 @@ const socialIconMap: Record<string, React.ComponentType<{ className?: string }>>
 
 export default function HeroSection() {
   const { hero } = siteConfig.home;
+  const [isScanning, setIsScanning] = React.useState(false);
+  const [isRevealed, setIsRevealed] = React.useState(false);
+
+  const handleScanClick = () => {
+    if (isScanning) return;
+    setIsScanning(true);
+
+    if (isRevealed) {
+      // Close shutter back to dummy avatar
+      setIsRevealed(false);
+      setTimeout(() => {
+        setIsScanning(false);
+      }, 900);
+    } else {
+      // Run laser scan sweep then reveal real photo
+      setTimeout(() => {
+        setIsRevealed(true);
+        setIsScanning(false);
+      }, 1100);
+    }
+  };
 
   return (
     <section className="relative min-h-screen flex items-center py-24 lg:py-0 px-6 sm:px-8 lg:px-12 overflow-hidden">
@@ -190,7 +211,7 @@ export default function HeroSection() {
             </motion.div>
           </div>
 
-          {/* ── Right image (2 cols) ── */}
+          {/* ── Right image (2 cols) — Futuristic Laser Scan & Aperture Shutter Reveal ── */}
           <div className="lg:col-span-2 relative order-first lg:order-last">
             <div className="relative mx-auto max-w-[260px] sm:max-w-[290px] lg:max-w-[240px] xl:max-w-[350px]">
               {/* Diagonal stripe behind image */}
@@ -210,17 +231,90 @@ export default function HeroSection() {
                 aria-hidden="true"
               />
 
-              {/* Profile image */}
-              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-2xl shadow-gray-300 dark:shadow-black/60">
+              {/* Indicator Arrow Badge */}
+              <div className="absolute -top-12 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none select-none">
+                <motion.div
+                  animate={{ y: [0, 4, 0] }}
+                  transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                  className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-[10px] font-mono uppercase tracking-widest shadow-xl border border-gray-700 dark:border-gray-300"
+                >
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping flex-shrink-0" />
+                  <span>{isRevealed ? "Click to Close" : "Click to Reveal"}</span>
+                </motion.div>
+                <svg
+                  className="w-4 h-4 text-gray-900 dark:text-white mt-1 animate-bounce"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2.5}
+                    d="M19 14l-7 7m0 0l-7-7m7 7V3"
+                  />
+                </svg>
+              </div>
+
+              {/* Laser Scan & Shutter Container */}
+              <div
+                className="relative aspect-[3/4] cursor-pointer group rounded-2xl overflow-hidden border border-gray-300 dark:border-gray-700 shadow-2xl shadow-gray-400 dark:shadow-black/70 bg-neutral-950"
+                onClick={handleScanClick}
+              >
+                {/* BACKGROUND REAL PHOTO (Grayscale -> Color on hover) */}
                 <Image
                   src={siteConfig.person.profileImage}
-                  className="object-cover object-top w-full h-full grayscale hover:grayscale-0 transition-all duration-700"
+                  className={`object-cover object-top w-full h-full grayscale group-hover:grayscale-0 transition-all duration-700 ${
+                    isRevealed ? "scale-100 opacity-100" : "scale-105 opacity-0"
+                  }`}
                   fill
                   alt={siteConfig.person.name}
                   quality={95}
                   priority
                 />
-                <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/35 to-transparent pointer-events-none" />
+
+                {/* MECHANICAL SHUTTER DOORS (TOP & BOTTOM) */}
+                <motion.div
+                  className="absolute top-0 inset-x-0 h-1/2 bg-neutral-900 dark:bg-black z-10 border-b border-gray-700/60 flex flex-col justify-end items-center pb-3"
+                  animate={{ y: isRevealed ? "-100%" : "0%" }}
+                  transition={{ duration: 0.9, ease: [0.77, 0, 0.175, 1] }}
+                >
+                  {/* Dummy Avatar upper head */}
+                  <svg className="w-24 h-24 text-gray-500 dark:text-neutral-600 opacity-60 translate-y-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4z" />
+                  </svg>
+                </motion.div>
+
+                <motion.div
+                  className="absolute bottom-0 inset-x-0 h-1/2 bg-neutral-900 dark:bg-black z-10 border-t border-gray-700/60 flex flex-col justify-start items-center pt-1"
+                  animate={{ y: isRevealed ? "100%" : "0%" }}
+                  transition={{ duration: 0.9, ease: [0.77, 0, 0.175, 1] }}
+                >
+                  {/* Dummy Avatar shoulders */}
+                  <svg className="w-28 h-28 text-gray-500 dark:text-neutral-600 opacity-60 -translate-y-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 14c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                  </svg>
+                </motion.div>
+
+                {/* CLICK TARGET OVERLAY BADGE ON DUMMY IMAGE */}
+                {!isRevealed && (
+                  <div className="absolute inset-0 z-15 flex items-center justify-center pointer-events-none">
+                    <div className="px-4 py-2 rounded-full bg-white/10 dark:bg-black/40 backdrop-blur-md border border-white/20 text-white font-mono text-xs uppercase tracking-widest flex items-center gap-2 shadow-2xl group-hover:scale-105 transition-transform">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      Click to Reveal
+                    </div>
+                  </div>
+                )}
+
+                {/* LASER SCANNER BEAM */}
+                {isScanning && (
+                  <motion.div
+                    className="absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-emerald-400 to-transparent z-20 shadow-[0_0_15px_#10b981]"
+                    initial={{ top: "0%" }}
+                    animate={{ top: ["0%", "100%", "0%"] }}
+                    transition={{ duration: 1.1, ease: "easeInOut" }}
+                  />
+                )}
               </div>
             </div>
           </div>

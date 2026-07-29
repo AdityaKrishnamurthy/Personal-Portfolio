@@ -97,9 +97,7 @@ const containerVariants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.06 } },
 };
-
-/* ── Stat Card ── */
-function MonkeyStatsCard({
+function MonkeyStatsCard({
   title,
   value,
 }: {
@@ -109,14 +107,14 @@ function MonkeyStatsCard({
   return (
     <motion.div
       variants={itemVariants}
-      className="group flex flex-col justify-center p-5 bg-white dark:bg-darkPrimary hover:bg-gray-50 dark:hover:bg-black/20 transition-colors duration-200"
+      className="group flex flex-col justify-center p-5 bg-white dark:bg-darkSecondary rounded-xl border border-gray-200 dark:border-neutral-800 hover:border-gray-400 dark:hover:border-neutral-600 shadow-sm transition-all duration-200 h-full"
     >
-      <p className="text-[10px] font-mono tracking-[0.35em] uppercase text-gray-500 dark:text-gray-500 mb-2">
+      <p className="text-[10px] font-mono tracking-[0.35em] uppercase text-gray-500 dark:text-gray-400 mb-2">
         {title}
       </p>
-      <div className="text-3xl font-black text-gray-900 dark:text-white leading-none">
+      <div className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white leading-none">
         {value ?? (
-          <div className="h-7 w-20 bg-gray-200 dark:bg-neutral-700 animate-pulse" />
+          <div className="h-7 w-20 bg-gray-200 dark:bg-neutral-700 rounded animate-pulse" />
         )}
       </div>
     </motion.div>
@@ -223,15 +221,15 @@ function PersonalBestCard({
 }) {
   if (!pb) {
     return (
-      <div className="bg-white dark:bg-darkPrimary border border-gray-200 dark:border-darkSecondary p-6">
-        <p className="text-[10px] font-mono tracking-[0.35em] uppercase text-gray-500 dark:text-gray-500 mb-4">
+      <div className="bg-white dark:bg-darkSecondary rounded-xl border border-gray-200 dark:border-neutral-800 p-6 shadow-sm">
+        <p className="text-[10px] font-mono tracking-[0.35em] uppercase text-gray-500 dark:text-gray-400 mb-4">
           {mode}
         </p>
         <div className="space-y-3">
           {Array.from({ length: 4 }, (_, i) => (
             <div
               key={i}
-              className="h-4 w-full bg-gray-200 dark:bg-neutral-700 animate-pulse"
+              className="h-4 w-full bg-gray-200 dark:bg-neutral-700 rounded animate-pulse"
             />
           ))}
         </div>
@@ -260,10 +258,10 @@ function PersonalBestCard({
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="bg-white dark:bg-darkPrimary border border-gray-200 dark:border-darkSecondary"
+      className="bg-white dark:bg-darkSecondary rounded-xl border border-gray-200 dark:border-neutral-800 shadow-sm overflow-hidden"
     >
-      <div className="p-5 border-b border-gray-200 dark:border-darkSecondary">
-        <p className="text-[10px] font-mono tracking-[0.35em] uppercase text-gray-500 dark:text-gray-500 mb-2">
+      <div className="p-5 border-b border-gray-200 dark:border-neutral-800">
+        <p className="text-[10px] font-mono tracking-[0.35em] uppercase text-gray-500 dark:text-gray-400 mb-2">
           {mode}
         </p>
         <p className="text-4xl font-black text-gray-900 dark:text-white leading-none">
@@ -279,7 +277,7 @@ function PersonalBestCard({
             key={row.label}
             className="flex items-center justify-between px-5 py-3"
           >
-            <span className="text-xs font-mono text-gray-500 dark:text-gray-500 uppercase tracking-wider">
+            <span className="text-xs font-mono text-gray-500 dark:text-gray-400 uppercase tracking-wider">
               {row.label}
             </span>
             <span className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -552,14 +550,15 @@ export default function MonkeyTypeStats() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
-          className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-px bg-gray-200 dark:bg-darkSecondary border border-gray-200 dark:border-darkSecondary"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"
         >
           {overviewStats.map((stat, index) => (
-            <MonkeyStatsCard
-              key={index}
-              title={stat.title}
-              value={stat.value}
-            />
+            <div key={index} className={index === 4 ? "col-span-2 sm:col-span-1" : ""}>
+              <MonkeyStatsCard
+                title={stat.title}
+                value={stat.value}
+              />
+            </div>
           ))}
         </motion.div>
 
