@@ -141,7 +141,7 @@ const siteConfig = {
     eyebrow: "Let's Work Together",
     title: "Get in Touch",
     description:
-      "Open to opportunities & collaboration, or if you just want to chat.",
+      "Open to new opportunities, collaborations, or just a friendly chat.",
     email: {
       title: "Email",
       responseTime: "Response within 24 hours",

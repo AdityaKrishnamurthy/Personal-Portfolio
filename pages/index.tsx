@@ -84,6 +84,6 @@ export function HomeHeading({ title }: { title: React.ReactNode | string }) {
 
 export function getStaticProps() {
   return {
-    props: { epigraphs: epigraphsData.slice(0, 4) },
+    props: { epigraphs: epigraphsData },
   };
 }
