@@ -156,16 +156,16 @@ const utilities: Utilities = {
       title: "Agentic Code Tools",
       data: [
         {
-          name: "Claude Code",
-          description: "Terminal-native AI agentic coder",
-          Icon: BsTerminalFill,
-          link: "https://claude.ai/",
-        },
-        {
           name: "Codex",
           description: "AI code generation & execution engine",
           Icon: SiOpenai,
           link: "https://openai.com/codex",
+        },
+        {
+          name: "Claude Code",
+          description: "Terminal-native AI agentic coder",
+          Icon: BsTerminalFill,
+          link: "https://claude.ai/",
         },
         {
           name: "Antigravity",
