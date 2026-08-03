@@ -92,6 +92,12 @@ To run API integrations locally, create a `.env.local` file in the root director
 NEXT_PUBLIC_YOUR_SERVICE_ID=your_service_id
 NEXT_PUBLIC_YOUR_TEMPLATE_ID=your_template_id
 NEXT_PUBLIC_YOUR_USER_ID=your_public_key
+
+# GitHub (optional, for higher API rate limits)
+GITHUB_TOKEN=your_github_personal_access_token
+
+# Monkeytype (optional, for higher API rate limits)
+MONKEYTYPE_APE_KEY=your_monkeytype_ape_key
 ```
 
 ---

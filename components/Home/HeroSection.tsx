@@ -47,7 +47,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center py-24 lg:py-0 px-6 sm:px-8 lg:px-12 overflow-hidden">
+    <section className="relative min-h-screen flex items-center py-16 sm:py-20 lg:py-0 px-4 sm:px-8 lg:px-12 overflow-hidden">
       {/* ── Dot grid ── */}
       <div
         className="absolute inset-0 pointer-events-none select-none"
@@ -60,18 +60,18 @@ export default function HeroSection() {
         aria-hidden="true"
       />
 
-      {/* ── Diagonal stripe — right half ── */}
+      {/* ── Diagonal stripe — desktop only ── */}
       <div
-        className="absolute top-0 right-0 w-1/2 h-full hero-stripe pointer-events-none"
+        className="absolute top-0 right-0 w-1/2 h-full hero-stripe pointer-events-none hidden lg:block"
         aria-hidden="true"
       />
 
       {/* ── Bottom fade ── */}
       <div className="absolute bottom-0 inset-x-0 h-56 bg-gradient-to-t from-white dark:from-darkPrimary to-transparent pointer-events-none" />
 
-      {/* ── AK initials — gradient emboss ── */}
+      {/* ── AK initials — desktop only ── */}
       <div
-        className="absolute -right-4 top-1/2 -translate-y-1/2 font-black select-none pointer-events-none leading-none tracking-tighter bg-gradient-to-b from-gray-200 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
+        className="absolute -right-4 top-1/2 -translate-y-1/2 font-black select-none pointer-events-none leading-none tracking-tighter bg-gradient-to-b from-gray-200 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent hidden lg:block"
         style={{ fontSize: "clamp(8rem, 24vw, 22rem)" }}
         aria-hidden="true"
       >
@@ -98,7 +98,7 @@ export default function HeroSection() {
           </div>
         ))}
 
-        <div className="grid lg:grid-cols-5 gap-12 lg:gap-8 items-center py-16 lg:py-20">
+        <div className="grid lg:grid-cols-5 gap-8 lg:gap-8 items-center py-8 lg:py-20">
           {/* ── Left content (3 cols) ── */}
           <div className="lg:col-span-3 flex flex-col gap-7 text-center lg:text-left">
             {/* Availability badge */}
@@ -151,7 +151,7 @@ export default function HeroSection() {
             {/* Bio */}
             <motion.p
               variants={opacityVariant}
-              className="text-base sm:text-lg text-gray-600 dark:text-gray-400 leading-relaxed max-w-lg mx-auto lg:mx-0 border-l-2 border-gray-300 dark:border-gray-700 pl-5 py-1"
+              className="text-base sm:text-lg text-gray-600 dark:text-gray-400 leading-relaxed max-w-lg mx-auto lg:mx-0 lg:border-l-2 border-gray-300 dark:border-gray-700 lg:pl-5 py-1"
             >
               {hero.roleSuffix}
             </motion.p>
@@ -186,7 +186,7 @@ export default function HeroSection() {
             {/* Social links */}
             <motion.div
               variants={opacityVariant}
-              className="flex items-center gap-3 justify-center lg:justify-start"
+              className="flex flex-wrap items-center gap-3 justify-center lg:justify-start"
             >
               <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-gray-500 dark:text-gray-500">
                 {hero.socialLabel}
