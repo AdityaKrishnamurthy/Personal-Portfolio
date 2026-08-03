@@ -3,12 +3,20 @@ import socialMedia from "@content/socialMedia";
 import siteConfig from "@content/siteConfig";
 import { navigationRoutes } from "../utils/utils";
 import { motion } from "framer-motion";
+import { useState } from "react";
 
 import Logo from "@components/SVG/Logo";
 
 export default function Footer() {
   const navLinks = navigationRoutes.slice(0, 3);
   const moreLinks = navigationRoutes.slice(3);
+  const [copied, setCopied] = useState(false);
+
+  const handleDiscordCopy = () => {
+    navigator.clipboard.writeText("adi.11");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   return (
     <footer className="w-screen font-inter print:hidden border-t border-gray-200 dark:border-neutral-700 mt-20 relative overflow-hidden">
@@ -95,16 +103,38 @@ export default function Footer() {
               {[
                 { title: "LinkedIn", url: "https://www.linkedin.com/in/adityak11" },
                 { title: "GitHub", url: "https://github.com/AdityaKrishnamurthy" },
-                { title: "Discord", url: "https://discord.com/users/667330592114868225" },
+                { title: "Discord", url: "" },
                 { title: "Twitter", url: "https://x.com/CrescendoFluffy" },
-              ].map((platform, i) => (
-                <FooterLink
-                  key={i}
-                  href={platform.url}
-                  text={platform.title}
-                  isExternal={true}
-                />
-              ))}
+              ].map((platform, i) =>
+                platform.title === "Discord" ? (
+                  <div key={i} className="relative">
+                    <button
+                      onClick={handleDiscordCopy}
+                      className="flex items-center justify-between py-2.5 group text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors capitalize w-full cursor-pointer"
+                    >
+                      <span className="relative">
+                        <span className="absolute bottom-0 left-0 h-px w-0 group-hover:w-full bg-current transition-all duration-300" />
+                        {platform.title}
+                      </span>
+                      <span className="opacity-0 group-hover:opacity-100 transition-opacity text-xs">
+                        →
+                      </span>
+                    </button>
+                    {copied && (
+                      <span className="absolute -top-7 right-0 whitespace-nowrap px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-white bg-gray-900 dark:bg-white dark:text-gray-900 rounded shadow-lg animate-fadeIn">
+                        Username copied
+                      </span>
+                    )}
+                  </div>
+                ) : (
+                  <FooterLink
+                    key={i}
+                    href={platform.url}
+                    text={platform.title}
+                    isExternal={true}
+                  />
+                )
+              )}
             </div>
           </motion.div>
         </div>

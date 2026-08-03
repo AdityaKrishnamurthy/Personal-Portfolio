@@ -26,6 +26,7 @@ module.exports = {
       animation: {
         wiggle: "wiggle 1s ease-in-out infinite",
         "photo-spin": "photo-spin 2s 1 linear forwards",
+        fadeIn: "fadeIn 0.2s ease-out",
       },
       keyframes: {
         wiggle: {
@@ -35,6 +36,10 @@ module.exports = {
         "photo-spin": {
           "0%": { transform: "rotate(0deg)" },
           "100%": { transform: "rotate(360deg)" },
+        },
+        fadeIn: {
+          "0%": { opacity: "0", transform: "translateY(4px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
         },
       },
       screens: {

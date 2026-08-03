@@ -58,7 +58,7 @@ export const RESUME_PROJECTS: ProjectType[] = [
     coverImage: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
     description:
       "Engineered a multimodal deepfake detector pairing an Xception visual branch and a CNN audio branch, fused via a cross-modal attention gate and trained on FakeAVCeleb plus 4,000 VoxCeleb2 videos. Achieved 94% accuracy and 0.981 ROC-AUC.",
-    githubURL: "https://github.com/AdityaKrishnamurthy",
+    githubURL: "https://github.com/AdityaKrishnamurthy/Multimodal-Deepfake-Detector",
     previewURL: null,
     tools: ["Python", "PyTorch", "Xception", "CNN", "OpenCV"],
     pinned: true,

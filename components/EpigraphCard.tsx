@@ -43,6 +43,10 @@ export default function EpigraphCard({
   const [copied, setCopied] = useState(false);
   const sourceLabel = SOURCE_LABELS[epigraph.sourceType] ?? epigraph.sourceType;
 
+  const searchQuery = epigraph.speaker
+    ? `"${epigraph.quote}" ${epigraph.speaker}`
+    : epigraph.quote;
+
   const handleCopy = () => {
     navigator.clipboard.writeText(epigraph.quote);
     setCopied(true);
@@ -94,7 +98,7 @@ export default function EpigraphCard({
           tags={epigraph.tags}
           copied={copied}
           onCopy={handleCopy}
-          searchQuery={epigraph.sourceTitle}
+          searchQuery={searchQuery}
         />
       </div>
 
@@ -138,7 +142,7 @@ export default function EpigraphCard({
             tags={epigraph.tags}
             copied={copied}
             onCopy={handleCopy}
-            searchQuery={epigraph.sourceTitle}
+            searchQuery={searchQuery}
           />
         </div>
       </div>

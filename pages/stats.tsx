@@ -11,6 +11,7 @@ import { motion } from "framer-motion";
 import { useDarkMode } from "@context/darkModeContext";
 import useSWR from "swr";
 import Link from "next/link";
+import { SiGithub } from "react-icons/si";
 import { SiLeetcode } from "react-icons/si";
 
 type Stats = {
@@ -79,7 +80,7 @@ function LeetCodeDiffBadge({
   color: string;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-1 p-5 bg-white dark:bg-darkSecondary rounded-xl border border-gray-200 dark:border-neutral-800 shadow-sm h-full">
+    <div className="flex flex-col items-center justify-center gap-1 p-5 bg-white dark:bg-darkSecondary border border-gray-200 dark:border-neutral-800 shadow-sm h-full">
       <span className={`text-2xl sm:text-3xl font-black ${color}`}>{count ?? "—"}</span>
       <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-gray-500 dark:text-gray-400 text-center">
         {label}
@@ -123,20 +124,7 @@ export default function Stats() {
           <SectionHeading
             eyebrow="GitHub"
             title="GitHub Activity"
-            description={
-              <>
-                Open source contributions and coding activity on{" "}
-                <a
-                  href="https://github.com/AdityaKrishnamurthy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline underline-offset-2 hover:text-gray-900 dark:hover:text-white transition-colors"
-                >
-                  github.com/AdityaKrishnamurthy
-                </a>
-                .
-              </>
-            }
+            description="Open source contributions and coding activity."
           />
           <motion.div
             variants={containerVariants}
@@ -151,6 +139,18 @@ export default function Stats() {
               </div>
             ))}
           </motion.div>
+
+          <div className="mb-6 flex justify-end">
+            <Link
+              href="https://github.com/AdityaKrishnamurthy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.3em] uppercase text-gray-500 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors"
+            >
+              <SiGithub className="w-3.5 h-3.5" />
+              View Profile
+            </Link>
+          </div>
 
           {/* Contribution calendar */}
           <div className="mb-12">

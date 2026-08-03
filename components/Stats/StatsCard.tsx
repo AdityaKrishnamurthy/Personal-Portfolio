@@ -19,7 +19,7 @@ export default function StatsCard({
   return (
     <motion.div
       variants={itemVariants}
-      className="group flex flex-col justify-center p-5 bg-white dark:bg-darkSecondary rounded-xl border border-gray-200 dark:border-neutral-800 hover:border-gray-400 dark:hover:border-neutral-600 shadow-sm transition-all duration-200 h-full"
+      className="group flex flex-col justify-center p-5 bg-white dark:bg-darkSecondary border border-gray-200 dark:border-neutral-800 hover:border-gray-400 dark:hover:border-neutral-600 shadow-sm transition-all duration-200 h-full"
     >
       <p className="text-[10px] font-mono tracking-[0.35em] uppercase text-gray-500 dark:text-gray-400 mb-2">
         {title}

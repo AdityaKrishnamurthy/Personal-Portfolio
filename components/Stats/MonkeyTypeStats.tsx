@@ -107,7 +107,7 @@ const containerVariants = {
   return (
     <motion.div
       variants={itemVariants}
-      className="group flex flex-col justify-center p-5 bg-white dark:bg-darkSecondary rounded-xl border border-gray-200 dark:border-neutral-800 hover:border-gray-400 dark:hover:border-neutral-600 shadow-sm transition-all duration-200 h-full"
+      className="group flex flex-col justify-center p-5 bg-white dark:bg-darkSecondary border border-gray-200 dark:border-neutral-800 hover:border-gray-400 dark:hover:border-neutral-600 shadow-sm transition-all duration-200 h-full"
     >
       <p className="text-[10px] font-mono tracking-[0.35em] uppercase text-gray-500 dark:text-gray-400 mb-2">
         {title}
@@ -221,7 +221,7 @@ function PersonalBestCard({
 }) {
   if (!pb) {
     return (
-      <div className="bg-white dark:bg-darkSecondary rounded-xl border border-gray-200 dark:border-neutral-800 p-6 shadow-sm">
+      <div className="bg-white dark:bg-darkSecondary border border-gray-200 dark:border-neutral-800 p-6 shadow-sm">
         <p className="text-[10px] font-mono tracking-[0.35em] uppercase text-gray-500 dark:text-gray-400 mb-4">
           {mode}
         </p>
@@ -258,7 +258,7 @@ function PersonalBestCard({
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="bg-white dark:bg-darkSecondary rounded-xl border border-gray-200 dark:border-neutral-800 shadow-sm overflow-hidden"
+      className="bg-white dark:bg-darkSecondary border border-gray-200 dark:border-neutral-800 shadow-sm overflow-hidden"
     >
       <div className="p-5 border-b border-gray-200 dark:border-neutral-800">
         <p className="text-[10px] font-mono tracking-[0.35em] uppercase text-gray-500 dark:text-gray-400 mb-2">
@@ -294,7 +294,7 @@ function PersonalBestCard({
 const WpmTooltip = ({ active, payload }: TooltipProps<ValueType, NameType>) => {
   if (active && payload && payload.length) {
     return (
-      <div className="p-5 rounded-md bg-white dark:bg-darkSecondary text-black dark:text-gray-200 text-sm max-w-[250px] w-fit shadow-lg">
+      <div className="p-5 bg-white dark:bg-darkSecondary text-black dark:text-gray-200 text-sm max-w-[250px] w-fit shadow-lg">
         <p>
           <span className="font-medium">Mode :</span> {payload[0].payload.mode}
         </p>
@@ -316,7 +316,7 @@ const AccuracyTooltip = ({
 }: TooltipProps<ValueType, NameType>) => {
   if (active && payload && payload.length) {
     return (
-      <div className="p-5 rounded-md bg-white dark:bg-darkSecondary text-black dark:text-gray-200 text-sm max-w-[250px] w-fit shadow-lg">
+      <div className="p-5 bg-white dark:bg-darkSecondary text-black dark:text-gray-200 text-sm max-w-[250px] w-fit shadow-lg">
         <p>
           <span className="font-medium">Mode :</span> {payload[0].payload.mode}
         </p>
@@ -340,7 +340,7 @@ const TrendTooltip = ({
 }: TooltipProps<ValueType, NameType>) => {
   if (active && payload && payload.length) {
     return (
-      <div className="p-5 rounded-md bg-white dark:bg-darkSecondary text-black dark:text-gray-200 text-sm max-w-[250px] w-fit shadow-lg">
+      <div className="p-5 bg-white dark:bg-darkSecondary text-black dark:text-gray-200 text-sm max-w-[250px] w-fit shadow-lg">
         <p>
           <span className="font-medium">Test :</span> #
           {payload[0].payload.index}

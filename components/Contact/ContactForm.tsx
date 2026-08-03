@@ -296,7 +296,7 @@ export default function Form() {
         theme={isDarkMode ? "dark" : "light"}
         position="bottom-right"
         style={{ zIndex: 1000 }}
-        toastClassName="!rounded-xl !shadow-2xl"
+        toastClassName="!shadow-2xl"
       />
     </>
   );

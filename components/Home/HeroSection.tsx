@@ -25,6 +25,7 @@ export default function HeroSection() {
   const { hero } = siteConfig.home;
   const [isScanning, setIsScanning] = React.useState(false);
   const [isRevealed, setIsRevealed] = React.useState(false);
+  const [discordCopied, setDiscordCopied] = React.useState(false);
 
   const handleScanClick = () => {
     if (isScanning) return;
@@ -195,6 +196,37 @@ export default function HeroSection() {
                 const Icon =
                   socialIconMap[socialLink.icon as keyof typeof socialIconMap];
                 if (!Icon) return null;
+
+                const isDiscord = socialLink.title === "Discord";
+
+                const handleDiscordClick = (
+                  e: React.MouseEvent<HTMLButtonElement>
+                ) => {
+                  e.preventDefault();
+                  navigator.clipboard.writeText("adi.11");
+                  setDiscordCopied(true);
+                  setTimeout(() => setDiscordCopied(false), 2000);
+                };
+
+                if (isDiscord) {
+                  return (
+                    <div key={socialLink.title} className="relative">
+                      <button
+                        onClick={handleDiscordClick}
+                        aria-label="Copy Discord username"
+                        className="relative p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white border border-gray-300 dark:border-gray-700 hover:border-gray-700 dark:hover:border-gray-400 hover:bg-gray-50 dark:hover:bg-darkSecondary transition-all cursor-pointer"
+                      >
+                        <Icon className="w-5 h-5" />
+                        {discordCopied && (
+                          <span className="absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-white bg-gray-900 dark:bg-white dark:text-gray-900 shadow-lg animate-fadeIn z-20">
+                            Username copied
+                          </span>
+                        )}
+                      </button>
+                    </div>
+                  );
+                }
+
                 return (
                   <a
                     key={socialLink.title}

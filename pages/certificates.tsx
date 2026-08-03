@@ -52,7 +52,7 @@ export default function Certificates({
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-40px" }}
-          className="flex flex-col border border-gray-200 dark:border-neutral-700 divide-y divide-gray-200 dark:divide-neutral-700 rounded-lg overflow-hidden shadow-sm"
+          className="flex flex-col border border-gray-200 dark:border-neutral-700 divide-y divide-gray-200 dark:divide-neutral-700 overflow-hidden shadow-sm"
         >
           {certificates.map((cer) => (
             <motion.div
@@ -63,7 +63,7 @@ export default function Certificates({
               {/* Left group: Org Logo + Info */}
               <div className="flex items-center gap-4 min-w-0 flex-1">
                 {/* Org logo */}
-                <div className="flex-shrink-0 w-12 h-12 border border-gray-200 dark:border-neutral-700 rounded-lg flex items-center justify-center bg-white dark:bg-darkSecondary p-2 shadow-xs">
+                <div className="flex-shrink-0 w-12 h-12 border border-gray-200 dark:border-neutral-700 flex items-center justify-center bg-white dark:bg-darkSecondary p-2 shadow-xs">
                   <Image
                     width={32}
                     height={32}
@@ -102,7 +102,7 @@ export default function Certificates({
                   href={cer.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative inline-flex items-center justify-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-xs font-semibold rounded-md transition-all duration-200 hover:bg-neutral-700 dark:hover:bg-gray-100 active:scale-95 shadow-xs"
+                  className="group relative inline-flex items-center justify-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-xs font-semibold transition-all duration-200 hover:bg-neutral-700 dark:hover:bg-gray-100 active:scale-95 shadow-xs"
                 >
                   <FiExternalLink className="w-3.5 h-3.5 transition-transform group-hover:-translate-y-0.5 duration-200" />
                   <span>Preview Certificate</span>

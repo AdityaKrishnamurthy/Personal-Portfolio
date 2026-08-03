@@ -162,7 +162,7 @@ const ContributionsToolTip = ({
 }: TooltipProps<ValueType, NameType>) => {
   if (active && payload && payload.length) {
     return (
-      <div className="p-5 rounded-md bg-white dark:bg-darkSecondary text-black dark:text-gray-200 text-sm max-w-[250px] w-fit shadow-lg">
+      <div className="p-5 bg-white dark:bg-darkSecondary text-black dark:text-gray-200 text-sm max-w-[250px] w-fit shadow-lg">
         <p className="label">
           <span className="font-medium">Date :</span>{" "}
           {getFormattedDate(new Date(payload[0].payload.date))}
@@ -183,7 +183,7 @@ const ContributionCountByDayOfWeekToolTip = ({
 }: TooltipProps<ValueType, NameType>) => {
   if (active && payload && payload.length) {
     return (
-      <div className="p-5 rounded-md bg-white dark:bg-darkSecondary text-black dark:text-gray-200 text-sm max-w-[250px] w-fit shadow-lg">
+      <div className="p-5 bg-white dark:bg-darkSecondary text-black dark:text-gray-200 text-sm max-w-[250px] w-fit shadow-lg">
         <p className="label">
           <span className="font-medium">Day :</span> {payload[0].payload.day}
         </p>

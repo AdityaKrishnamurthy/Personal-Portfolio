@@ -65,3 +65,4 @@ AGENTS.md
 PRD.md
 plans/
 resources/
+.env*
