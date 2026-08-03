@@ -268,7 +268,7 @@ export default function HeroSection() {
                 <motion.div
                   animate={{ y: [0, 4, 0] }}
                   transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                  className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-[10px] font-mono uppercase tracking-widest shadow-xl border border-gray-700 dark:border-gray-300"
+                  className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-[10px] font-mono uppercase tracking-widest shadow-xl border border-gray-700 dark:border-gray-300 whitespace-nowrap"
                 >
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping flex-shrink-0" />
                   <span>{isRevealed ? "Click to Close" : "Click to Reveal"}</span>
