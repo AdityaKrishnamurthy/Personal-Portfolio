@@ -295,7 +295,7 @@ const utilities: Utilities = {
       data: [
         {
           name: "Helium",
-          description: "Privacy-first browser without distractions",
+          description: "Primary - Chromium based Privacy first browser",
           Icon: BsShieldLock,
           link: "https://helium.computer/",
         },
@@ -313,7 +313,7 @@ const utilities: Utilities = {
         },
         {
           name: "Zen",
-          description: "Firefox based privacy and feature rich browser",
+          description: "Firefox based privacy focused and feature rich browser",
           Icon: SiFirefox,
           link: "https://zen-browser.app/",
         },

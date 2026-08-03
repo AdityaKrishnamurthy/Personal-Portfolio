@@ -47,7 +47,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center py-16 sm:py-20 lg:py-0 px-4 sm:px-8 lg:px-12 overflow-hidden">
+    <section className="relative min-h-screen flex items-center py-16 sm:py-20 lg:py-0 px-4 sm:px-8 lg:px-12 overflow-x-hidden">
       {/* ── Dot grid ── */}
       <div
         className="absolute inset-0 pointer-events-none select-none"
@@ -78,7 +78,7 @@ export default function HeroSection() {
         AK
       </div>
 
-      <div className="relative max-w-7xl mx-auto w-full z-10">
+      <div className="relative max-w-7xl mx-auto w-full z-10 max-w-full overflow-x-hidden">
         {/* ── Corner cross-tick marks ── */}
         {(
           [
@@ -134,7 +134,7 @@ export default function HeroSection() {
               className="flex items-center gap-4 justify-center lg:justify-start"
             >
               <div className="h-px w-8 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
-              <p className="text-xs font-mono uppercase tracking-widest text-gray-500 dark:text-gray-500 whitespace-nowrap">
+              <p className="text-xs font-mono uppercase tracking-widest text-gray-500 dark:text-gray-500">
                 {hero.rolePrefix}{" "}
                 <Link
                   href={hero.companyUrl}
@@ -159,14 +159,14 @@ export default function HeroSection() {
             {/* CTAs */}
             <motion.div
               variants={opacityVariant}
-              className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start"
+              className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start w-full"
             >
               {/* Primary — open Drive link in new tab */}
               <a
                 href={hero.primaryCta.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-semibold text-sm overflow-hidden transition-colors duration-300 hover:bg-neutral-700 dark:hover:bg-gray-100 active:scale-95"
+                className="group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 w-full sm:w-auto bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-semibold text-sm overflow-hidden transition-colors duration-300 hover:bg-neutral-700 dark:hover:bg-gray-100 active:scale-95"
               >
                 <FiExternalLink className="w-4 h-4 transition-transform group-hover:-translate-y-0.5 duration-200 relative z-10" />
                 <span className="relative z-10">{hero.primaryCta.label}</span>
@@ -175,7 +175,7 @@ export default function HeroSection() {
               {/* Secondary */}
               <Link
                 href={hero.secondaryCta.url}
-                className="group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-gray-400 dark:border-gray-600 text-gray-900 dark:text-white font-semibold text-sm overflow-hidden hover:text-white dark:hover:text-gray-900 transition-colors duration-300 active:scale-95"
+                className="group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 w-full sm:w-auto border border-gray-400 dark:border-gray-600 text-gray-900 dark:text-white font-semibold text-sm overflow-hidden hover:text-white dark:hover:text-gray-900 transition-colors duration-300 active:scale-95"
               >
                 <span className="absolute inset-0 bg-gray-900 dark:bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" />
                 <span className="relative z-10">{hero.secondaryCta.label}</span>
