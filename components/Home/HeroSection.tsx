@@ -47,7 +47,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center py-16 sm:py-20 lg:py-0 px-4 sm:px-8 lg:px-12 overflow-x-hidden">
+    <section className="relative min-h-screen flex items-center py-16 sm:py-20 lg:py-0 px-4 sm:px-8 lg:px-12 overflow-hidden">
       {/* ── Dot grid ── */}
       <div
         className="absolute inset-0 pointer-events-none select-none"
@@ -78,7 +78,7 @@ export default function HeroSection() {
         AK
       </div>
 
-      <div className="relative max-w-7xl mx-auto w-full z-10 max-w-full overflow-x-hidden">
+      <div className="relative max-w-7xl mx-auto w-full z-10">
         {/* ── Corner cross-tick marks ── */}
         {(
           [
