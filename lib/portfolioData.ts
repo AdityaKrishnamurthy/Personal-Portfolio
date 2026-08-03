@@ -42,14 +42,14 @@ export const RESUME_CERTIFICATES: CertificateType[] = [
 
 export const RESUME_PROJECTS: ProjectType[] = [
   {
-    id: "devnovate",
-    name: "Devnovate — MERN Stack Blogging Platform",
-    coverImage: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
+    id: "zonetimes",
+    name: "ZoneTimes — World Clock & Timezone Converter",
+    coverImage: "https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&w=800&q=80",
     description:
-      "Collaborated in a 3-member team to build Devnovate, a MERN stack blogging platform supporting full CRUD operations, Markdown editing, SEO slug routing, user KPI analytics, dual-database engine, and admin moderation.",
-    githubURL: "https://github.com/AdityaKrishnamurthy/Devnovate",
-    previewURL: null,
-    tools: ["React", "Node.js", "Express", "MongoDB", "JWT"],
+      "Built a responsive world clock and timezone converter web app featuring city/IANA search, DD-MM-YYYY date conversion, and custom clock grid persistence using localStorage and native JavaScript Intl APIs.",
+    githubURL: "https://github.com/AdityaKrishnamurthy/ZoneTimes",
+    previewURL: "https://zonetimes.netlify.app",
+    tools: ["HTML5", "CSS3", "JavaScript", "Intl API", "localStorage"],
     pinned: true,
   },
   {
@@ -61,17 +61,6 @@ export const RESUME_PROJECTS: ProjectType[] = [
     githubURL: "https://github.com/AdityaKrishnamurthy/Multimodal-Deepfake-Detector",
     previewURL: null,
     tools: ["Python", "PyTorch", "Xception", "CNN", "OpenCV"],
-    pinned: true,
-  },
-  {
-    id: "zonetimes",
-    name: "ZoneTimes — World Clock & Timezone Converter",
-    coverImage: "https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&w=800&q=80",
-    description:
-      "Built a responsive world clock and timezone converter web app featuring city/IANA search, DD-MM-YYYY date conversion, and custom clock grid persistence using localStorage and native JavaScript Intl APIs.",
-    githubURL: "https://github.com/AdityaKrishnamurthy/ZoneTimes",
-    previewURL: "https://zonetimes.netlify.app",
-    tools: ["HTML5", "CSS3", "JavaScript", "Intl API", "localStorage"],
     pinned: true,
   },
   {
@@ -94,6 +83,17 @@ export const RESUME_PROJECTS: ProjectType[] = [
     githubURL: "https://github.com/AdityaKrishnamurthy/Gestara-AI",
     previewURL: null,
     tools: ["Python", "Flask", "MediaPipe", "TensorFlow", "OpenCV"],
+    pinned: true,
+  },
+  {
+    id: "devnovate",
+    name: "Devnovate — MERN Stack Blogging Platform",
+    coverImage: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
+    description:
+      "Collaborated in a 3-member team to build Devnovate, a MERN stack blogging platform supporting full CRUD operations, Markdown editing, SEO slug routing, user KPI analytics, dual-database engine, and admin moderation.",
+    githubURL: "https://github.com/AdityaKrishnamurthy/Devnovate",
+    previewURL: null,
+    tools: ["React", "Node.js", "Express", "MongoDB", "JWT"],
     pinned: true,
   },
 ];
