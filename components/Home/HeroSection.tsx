@@ -244,7 +244,7 @@ export default function HeroSection() {
           </div>
 
           {/* ── Right image (2 cols) — Futuristic Laser Scan & Aperture Shutter Reveal ── */}
-          <div className="lg:col-span-2 relative order-first lg:order-last">
+          <div className="lg:col-span-2 relative order-first lg:order-last mt-16 sm:mt-0">
             <div className="relative mx-auto max-w-[260px] sm:max-w-[290px] lg:max-w-[240px] xl:max-w-[350px]">
               {/* Diagonal stripe behind image */}
               <div
