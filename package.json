@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
+  "browserslist": [
+    "chrome >= 92",
+    "firefox >= 90",
+    "safari >= 15",
+    "edge >= 92",
+    "not dead",
+    "not ie 11"
+  ],
   "scripts": {
     "dev": "next dev",
     "tsc": "tsc",

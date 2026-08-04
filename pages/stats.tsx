@@ -24,14 +24,30 @@ const containerVariants = {
   visible: { transition: { staggerChildren: 0.06 } },
 };
 
+function LiveBadge() {
+  return (
+    <span className="inline-flex items-center gap-1.5 ml-3 align-middle">
+      <span className="relative flex h-2 w-2">
+        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+      </span>
+      <span className="font-mono text-[9px] tracking-[0.25em] uppercase text-emerald-600 dark:text-emerald-400">
+        Live
+      </span>
+    </span>
+  );
+}
+
 function SectionHeading({
   eyebrow,
   title,
   description,
+  live,
 }: {
   eyebrow: string;
   title: string;
   description?: React.ReactNode;
+  live?: boolean;
 }) {
   return (
     <div className="mb-8 space-y-3">
@@ -54,6 +70,7 @@ function SectionHeading({
         className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white"
       >
         {title}
+        {live && <LiveBadge />}
       </motion.h2>
       {description && (
         <motion.p
@@ -125,6 +142,7 @@ export default function Stats() {
             eyebrow="GitHub"
             title="GitHub Activity"
             description="Open source contributions and coding activity."
+            live
           />
           <motion.div
             variants={containerVariants}
@@ -171,6 +189,7 @@ export default function Stats() {
           <SectionHeading
             eyebrow="LeetCode"
             title="LeetCode Progress"
+            live
             description={
               <>
                 Problem-solving stats from{" "}

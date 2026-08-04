@@ -44,16 +44,6 @@ const epigraphs: Epigraph[] = [
   {
     _id: "3",
     quote:
-      "Make something people want.",
-    sourceType: "person",
-    sourceTitle: "Y Combinator",
-    speaker: "Paul Graham",
-    tags: ["startups", "product"],
-    addedAt: "2024-01-04",
-  },
-  {
-    _id: "4",
-    quote:
       "Simplicity is prerequisite for reliability.",
     sourceType: "person",
     sourceTitle: "EWD498",
@@ -61,6 +51,16 @@ const epigraphs: Epigraph[] = [
     year: 1975,
     tags: ["simplicity", "reliability"],
     addedAt: "2024-01-05",
+  },
+  {
+    _id: "4",
+    quote:
+      "Make something people want.",
+    sourceType: "person",
+    sourceTitle: "Y Combinator",
+    speaker: "Paul Graham",
+    tags: ["startups", "product"],
+    addedAt: "2024-01-04",
   },
 ];
 

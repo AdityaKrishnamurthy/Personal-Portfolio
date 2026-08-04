@@ -7,7 +7,14 @@
   "name": "Aditya K",
   "short_name": "Aditya K",
   "description": "I am currently perusing my Bachelor Degree in Computer Science. I can code in Python, C, C++, etc. I also work on React & Next.js. This is my portfolio which you can install as Progressive Web app.",
-  "icons": [],
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
   "screenshots": [],
   "shortcuts": []
 }

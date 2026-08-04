@@ -61,12 +61,6 @@ export type Utilities = {
   data: UtilityType[];
 };
 
-export type TableOfContents = {
-  level: number;
-  id: string;
-  heading: string;
-};
-
 export type FormInput = {
   to_name: string;
   first_name: string;

@@ -1,15 +1,5 @@
-<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="ak-accent-dot" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stopColor="#10b981" />
-      <stop offset="100%" stopColor="#06b6d4" />
-    </linearGradient>
-  </defs>
-  <rect width="36" height="36" rx="8" fill="#0f172a" />
-  <!-- Apex 'A' -->
-  <path d="M 6 29 L 18 5 L 30 29" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-  <!-- Interlocking 'K' -->
-  <path d="M 12 17 H 25 M 18 17 L 27 8 M 18 17 L 27 26" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-  <!-- Glowing Tech Accent Dot -->
-  <circle cx="18" cy="11" r="2.2" fill="url(#ak-accent-dot)" />
+<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="40" rx="8" fill="#0f172a"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M20 5L5 35H11.5L14.5 27.5H25.5L28.5 35H35L20 5ZM20 14L16.8 22H23.2L20 14Z" fill="#ffffff"/>
+  <rect x="14" y="21" width="12" height="2.75" rx="0.6" fill="#10b981"/>
 </svg>

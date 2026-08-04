@@ -69,7 +69,8 @@ export default function Certificates({
                     height={32}
                     src={cer.orgLogo}
                     alt={cer.orgName}
-                    quality={90}
+                    quality={80}
+                    sizes="32px"
                     style={{ objectFit: "contain" }}
                   />
                 </div>

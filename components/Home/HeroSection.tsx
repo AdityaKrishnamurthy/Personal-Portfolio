@@ -129,24 +129,20 @@ export default function HeroSection() {
             </div>
 
             {/* Role line */}
-            <motion.div
+            <motion.p
               variants={opacityVariant}
-              className="flex items-center gap-4 justify-center lg:justify-start"
+              className="text-xs font-mono uppercase tracking-widest text-gray-500 dark:text-gray-500 text-center lg:text-left"
             >
-              <div className="h-px w-8 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
-              <p className="text-xs font-mono uppercase tracking-widest text-gray-500 dark:text-gray-500">
-                {hero.rolePrefix}{" "}
-                <Link
-                  href={hero.companyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-neutral-700 dark:text-gray-200 font-semibold hover:underline underline-offset-4 decoration-gray-400 dark:decoration-gray-600"
-                >
-                  {hero.companyName}
-                </Link>
-              </p>
-              <div className="h-px flex-1 bg-gray-200 dark:bg-neutral-700 hidden sm:block" />
-            </motion.div>
+              {hero.rolePrefix}{" "}
+              <Link
+                href={hero.companyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-neutral-700 dark:text-gray-200 font-semibold hover:underline underline-offset-4 decoration-gray-400 dark:decoration-gray-600"
+              >
+                {hero.companyName}
+              </Link>
+            </motion.p>
 
             {/* Bio */}
             <motion.p
@@ -252,14 +248,14 @@ export default function HeroSection() {
                 aria-hidden="true"
               />
 
-              {/* Outer dashed ring +3° */}
+              {/* Outer dashed ring */}
               <div
-                className="absolute inset-0 rounded-2xl border-2 border-dashed border-gray-400 dark:border-gray-600 rotate-3 scale-[1.06] pointer-events-none"
+                className="absolute inset-0 rounded-2xl border-2 border-dashed border-gray-400 dark:border-gray-600 scale-[1.06] pointer-events-none"
                 aria-hidden="true"
               />
-              {/* Inner solid ring -1° */}
+              {/* Inner solid ring */}
               <div
-                className="absolute inset-0 rounded-2xl border border-gray-300 dark:border-gray-700 -rotate-1 scale-[1.02] pointer-events-none"
+                className="absolute inset-0 rounded-2xl border border-gray-300 dark:border-gray-700 scale-[1.02] pointer-events-none"
                 aria-hidden="true"
               />
 
@@ -301,7 +297,8 @@ export default function HeroSection() {
                   }`}
                   fill
                   alt={siteConfig.person.name}
-                  quality={95}
+                  quality={75}
+                  sizes="(max-width: 640px) 260px, (max-width: 1024px) 290px, 350px"
                   priority
                 />
 

@@ -52,7 +52,6 @@
     "**/*.tsx"
   ],
   "exclude": [
-    "node_modules",
-    "sanity/**/*"
+    "node_modules"
   ]
 }

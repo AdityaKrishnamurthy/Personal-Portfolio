@@ -11,6 +11,7 @@ const withPWA = require("next-pwa")({
 
 module.exports = withPWA({
   reactStrictMode: true,
+  swcMinify: true,
   images: {
     domains: [
       "images.unsplash.com",
@@ -18,8 +19,15 @@ module.exports = withPWA({
       "imgur.com",
       "i.imgur.com",
     ],
+    formats: ["image/avif", "image/webp"],
   },
   typescript: {
     ignoreBuildErrors: false,
+  },
+  compiler: {
+    removeConsole:
+      process.env.NODE_ENV === "production"
+        ? { exclude: ["error", "warn"] }
+        : false,
   },
 });
