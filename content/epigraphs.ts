@@ -2,6 +2,7 @@ export type EpigraphSourceType =
   | "book"
   | "movie"
   | "tvShow"
+  | "anime"
   | "person"
   | "song"
   | "podcast"
@@ -55,11 +56,11 @@ const epigraphs: Epigraph[] = [
   {
     _id: "4",
     quote:
-      "Make something people want.",
-    sourceType: "person",
-    sourceTitle: "Y Combinator",
-    speaker: "Paul Graham",
-    tags: ["startups", "product"],
+      "As long as I'm alive, there are infinite chances!",
+    sourceType: "anime",
+    sourceTitle: "One Piece",
+    speaker: "Monkey D. Luffy",
+    tags: ["perseverance", "hope"],
     addedAt: "2024-01-04",
   },
 ];

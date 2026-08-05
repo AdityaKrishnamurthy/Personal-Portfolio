@@ -133,7 +133,7 @@ export default function HeroSection() {
               variants={opacityVariant}
               className="flex items-center gap-4 justify-center lg:justify-start"
             >
-              <div className="h-px w-8 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
+              <div className="h-px w-8 bg-gray-400 dark:bg-gray-600 flex-shrink-0 hidden lg:block" />
               <p className="text-xs font-mono uppercase tracking-widest text-gray-500 dark:text-gray-500">
                 {hero.rolePrefix}{" "}
                 <Link

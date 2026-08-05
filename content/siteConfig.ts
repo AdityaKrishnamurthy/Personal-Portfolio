@@ -132,7 +132,7 @@ const siteConfig = {
       eyebrow: "Collected Thoughts",
       title: "Epigraphs",
       description:
-        "Quotes, passages, and stanzas from books, movies, and life that left a mark",
+        "Quotes, Passages from people, books and media that left a mark",
       ctaLabel: "View All",
     },
   },

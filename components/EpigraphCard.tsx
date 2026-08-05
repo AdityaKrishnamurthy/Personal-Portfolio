@@ -8,6 +8,7 @@ const SOURCE_LABELS: Record<EpigraphSourceType, string> = {
   book: "Book",
   movie: "Film",
   tvShow: "Series",
+  anime: "Anime",
   person: "Person",
   song: "Song",
   podcast: "Podcast",
