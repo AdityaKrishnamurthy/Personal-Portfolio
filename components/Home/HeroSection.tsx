@@ -129,20 +129,24 @@ export default function HeroSection() {
             </div>
 
             {/* Role line */}
-            <motion.p
+            <motion.div
               variants={opacityVariant}
-              className="text-xs font-mono uppercase tracking-widest text-gray-500 dark:text-gray-500 text-center lg:text-left"
+              className="flex items-center gap-4 justify-center lg:justify-start"
             >
-              {hero.rolePrefix}{" "}
-              <Link
-                href={hero.companyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-neutral-700 dark:text-gray-200 font-semibold hover:underline underline-offset-4 decoration-gray-400 dark:decoration-gray-600"
-              >
-                {hero.companyName}
-              </Link>
-            </motion.p>
+              <div className="h-px w-8 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
+              <p className="text-xs font-mono uppercase tracking-widest text-gray-500 dark:text-gray-500 whitespace-nowrap">
+                {hero.rolePrefix}{" "}
+                <Link
+                  href={hero.companyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-neutral-700 dark:text-gray-200 font-semibold hover:underline underline-offset-4 decoration-gray-400 dark:decoration-gray-600"
+                >
+                  {hero.companyName}
+                </Link>
+              </p>
+              <div className="h-px flex-1 bg-gray-200 dark:bg-neutral-700 hidden sm:block" />
+            </motion.div>
 
             {/* Bio */}
             <motion.p
