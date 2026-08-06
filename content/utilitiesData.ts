@@ -27,7 +27,7 @@ import {
   SiZoom,
   SiOpenai,
 } from "react-icons/si";
-import { BsCommand, BsTerminalFill, BsShieldLock, BsCpuFill, BsCodeSquare, BsRobot, BsCheck2Square, BsSearch } from "react-icons/bs";
+import { BsCommand, BsTerminalFill, BsShieldLock, BsCpuFill, BsCodeSquare, BsRobot, BsCheck2Square, BsSearch, BsPlayCircleFill } from "react-icons/bs";
 import { FiShare2 } from "react-icons/fi";
 import SVG from "@components/SVG";
 import { Utilities } from "@lib/types";
@@ -60,6 +60,12 @@ const utilities: Utilities = {
           link: "https://bitwarden.com/",
         },
         {
+          name: "mpv",
+          description: "Free, open-source media player",
+          Icon: BsPlayCircleFill,
+          link: "https://mpv.io/",
+        },
+        {
           name: "Blip",
           description: "Peer-to-peer fast file transfer",
           Icon: FiShare2,
@@ -90,6 +96,12 @@ const utilities: Utilities = {
           link: "https://github.com/microsoft/terminal",
         },
         {
+          name: "Oh My Posh",
+          description: "The most customizable prompt engine for any shell",
+          Icon: SVG.OhMyPosh,
+          link: "https://ohmyposh.dev/",
+        },
+        {
           name: "Git",
           description: "Distributed version control system",
           Icon: SiGit,
@@ -107,12 +119,6 @@ const utilities: Utilities = {
           Icon: SiLinux,
           link: "https://learn.microsoft.com/en-us/windows/wsl/",
         },
-        {
-          name: "Oh My Posh",
-          description: "The most customizable prompt engine for any shell",
-          Icon: SVG.OhMyPosh,
-          link: "https://ohmyposh.dev/",
-        },
       ],
     },
 
@@ -120,16 +126,16 @@ const utilities: Utilities = {
       title: "AI Models & Assistants",
       data: [
         {
-          name: "Claude",
-          description: "Next-gen AI assistant by Anthropic",
-          Icon: BsCpuFill,
-          link: "https://claude.ai/",
-        },
-        {
           name: "ChatGPT",
           description: "Conversational AI model & assistant",
           Icon: SiOpenai,
           link: "https://chatgpt.com/",
+        },
+        {
+          name: "Claude",
+          description: "Next-gen AI assistant by Anthropic",
+          Icon: BsCpuFill,
+          link: "https://claude.ai/",
         },
         {
           name: "Gemini",
