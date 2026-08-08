@@ -142,7 +142,7 @@ export default function GitHubActivityGraph() {
                 strokeDasharray="2 3"
                 stroke={isDarkMode ? "#ffffff20" : "#00000020"}
               />
-              <XAxis dataKey="day" />
+              <XAxis dataKey="day" interval={0} />
               <YAxis />
               <Tooltip content={<ContributionCountByDayOfWeekToolTip />} />
               <Bar dataKey="count" fill="#26a641" />
@@ -228,7 +228,7 @@ function LoadingBarChart() {
           strokeDasharray="2 3"
           stroke={isDarkMode ? "#ffffff20" : "#00000020"}
         />
-        <XAxis dataKey="day" />
+        <XAxis dataKey="day" interval={0} />
         <YAxis />
 
         <Tooltip
