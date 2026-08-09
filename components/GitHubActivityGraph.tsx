@@ -201,13 +201,13 @@ function LoadingBarChart() {
   const { isDarkMode } = useDarkMode();
 
   const barGraphLoadingData = [
-    { day: "Monday", count: 3 },
-    { day: "Tuesday", count: 5 },
-    { day: "Wednesday", count: 7 },
-    { day: "Thursday", count: 9 },
-    { day: "Friday", count: 11 },
-    { day: "Saturday", count: 13 },
-    { day: "Sunday", count: 15 },
+    { day: "Mon", count: 3 },
+    { day: "Tue", count: 5 },
+    { day: "Wed", count: 7 },
+    { day: "Thu", count: 9 },
+    { day: "Fri", count: 11 },
+    { day: "Sat", count: 13 },
+    { day: "Sun", count: 15 },
   ];
 
   return (

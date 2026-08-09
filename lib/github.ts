@@ -120,7 +120,7 @@ export async function getGithubContribution() {
     );
     return { ...userData, contributionCountByDayOfWeek };
   } catch (error) {
-    const daysOfWeek = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const daysOfWeek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     const contributions: IContributionDay[] = Array.from({ length: 31 }, (_, i) => {
       const d = moment().subtract(30 - i, "days");
       const count = Math.floor(Math.sin(i * 0.7 + 2) * 5 + 6);
@@ -135,7 +135,7 @@ export async function getGithubContribution() {
       contributions,
       contributionCountByDayOfWeek: daysOfWeek.map((day, i) => ({
         day,
-        count: [12, 28, 24, 32, 26, 18, 14][i],
+        count: [14, 28, 24, 32, 26, 18, 12][i],
       })),
     };
   }
@@ -144,10 +144,10 @@ export async function getGithubContribution() {
 function calculateMostProductiveDayOfWeek(
   contributionCalendar: IContributionCalendar
 ): { day: string; count: number }[] {
-  const daysOfWeek = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const daysOfWeek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const counts: IContributionCountByDay = {
-    Sunday: 0, Monday: 0, Tuesday: 0, Wednesday: 0,
-    Thursday: 0, Friday: 0, Saturday: 0,
+    Sun: 0, Mon: 0, Tue: 0, Wed: 0,
+    Thu: 0, Fri: 0, Sat: 0,
   };
   for (const week of contributionCalendar.weeks) {
     for (const day of week.contributionDays) {
