@@ -245,10 +245,10 @@ export default function HeroSection() {
 
           {/* ── Right image (2 cols) — Futuristic Laser Scan & Aperture Shutter Reveal ── */}
           <div className="lg:col-span-2 relative order-first lg:order-last mt-16 sm:mt-0">
-            <div className="relative mx-auto max-w-[260px] sm:max-w-[290px] lg:max-w-[240px] xl:max-w-[350px]">
+            <div className="relative mx-auto max-w-[230px] sm:max-w-[250px] lg:max-w-[220px] xl:max-w-[300px]">
               {/* Diagonal stripe behind image */}
               <div
-                className="absolute -inset-8 hero-stripe rounded-3xl pointer-events-none"
+                className="absolute -inset-5 hero-stripe rounded-3xl pointer-events-none"
                 aria-hidden="true"
               />
 
@@ -264,7 +264,7 @@ export default function HeroSection() {
               />
 
               {/* Indicator Arrow Badge */}
-              <div className="absolute -top-12 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none select-none">
+              <div className="absolute -top-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none select-none">
                 <motion.div
                   animate={{ y: [0, 4, 0] }}
                   transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
@@ -290,7 +290,7 @@ export default function HeroSection() {
 
               {/* Laser Scan & Shutter Container */}
               <div
-                className="relative aspect-[3/4] cursor-pointer group rounded-2xl overflow-hidden border border-gray-300 dark:border-gray-700 shadow-2xl shadow-gray-400 dark:shadow-black/70 bg-neutral-950"
+                className="relative aspect-[4/5] cursor-pointer group rounded-2xl overflow-hidden border border-gray-300 dark:border-gray-700 shadow-2xl shadow-gray-400 dark:shadow-black/70 bg-neutral-950"
                 onClick={handleScanClick}
               >
                 {/* BACKGROUND REAL PHOTO (Grayscale -> Color on hover) */}
@@ -302,7 +302,7 @@ export default function HeroSection() {
                   fill
                   alt={siteConfig.person.name}
                   quality={75}
-                  sizes="(max-width: 640px) 260px, (max-width: 1024px) 290px, 350px"
+                  sizes="(max-width: 640px) 230px, (max-width: 1024px) 250px, (max-width: 1280px) 220px, 300px"
                   priority
                 />
 
@@ -331,7 +331,7 @@ export default function HeroSection() {
 
                 {/* CLICK TARGET OVERLAY BADGE ON DUMMY IMAGE */}
                 {!isRevealed && (
-                  <div className="absolute inset-0 z-15 flex items-center justify-center pointer-events-none">
+                  <div className="absolute inset-0 z-[15] flex items-center justify-center pointer-events-none">
                     <div className="px-4 py-2 rounded-full bg-white/10 dark:bg-black/40 backdrop-blur-md border border-white/20 text-white font-mono text-xs uppercase tracking-widest flex items-center gap-2 shadow-2xl group-hover:scale-105 transition-transform">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                       Click to Reveal
