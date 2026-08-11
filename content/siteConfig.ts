@@ -80,7 +80,7 @@ const siteConfig = {
       roleSuffix: UNIFIED_BIO,
       primaryCta: {
         label: "View Resume",
-        url: "https://drive.google.com/file/d/1Zks0PG-7-rptwQwD8EKwoakqPz6ZJyJG/view?usp=drive_link",
+        url: "https://drive.google.com/drive/folders/163SGHqvtgS-rkGCZOgcJd85TJhwnc46Y?usp=sharing",
       },
       secondaryCta: {
         label: "Get in Touch",
