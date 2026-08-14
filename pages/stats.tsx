@@ -98,7 +98,9 @@ function LeetCodeDiffBadge({
 }) {
   return (
     <div className="flex flex-col items-center justify-center gap-1 p-5 bg-white dark:bg-darkSecondary border border-gray-200 dark:border-neutral-800 shadow-sm h-full">
-      <span className={`text-2xl sm:text-3xl font-black ${color}`}>{count ?? "—"}</span>
+      <span className={`text-2xl sm:text-3xl font-black ${color}`}>
+        {count !== null && count !== undefined ? count.toLocaleString() : "—"}
+      </span>
       <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-gray-500 dark:text-gray-400 text-center">
         {label}
       </span>
