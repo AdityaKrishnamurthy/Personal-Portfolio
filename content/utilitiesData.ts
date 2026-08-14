@@ -4,7 +4,6 @@ import {
   SiWindowsterminal,
   SiLinux,
   SiGit,
-  SiBun,
   SiVisualstudiocode,
   SiDocker,
   SiNextdotjs,
@@ -207,12 +206,6 @@ const utilities: Utilities = {
           description: "JavaScript runtime environment",
           Icon: SiNodedotjs,
           link: "https://nodejs.org/",
-        },
-        {
-          name: "Bun",
-          description: "Fast all-in-one JavaScript runtime & toolkit",
-          Icon: SiBun,
-          link: "https://bun.com/",
         },
         {
           name: "Docker",
