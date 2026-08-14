@@ -4,7 +4,6 @@ import {
   SiWindowsterminal,
   SiLinux,
   SiGit,
-  SiGithub,
   SiBun,
   SiVisualstudiocode,
   SiDocker,
@@ -27,7 +26,7 @@ import {
   SiZoom,
   SiOpenai,
 } from "react-icons/si";
-import { BsCommand, BsTerminalFill, BsShieldLock, BsCpuFill, BsCodeSquare, BsRobot, BsCheck2Square, BsSearch, BsPlayCircleFill } from "react-icons/bs";
+import { BsCommand, BsTerminalFill, BsShieldLock, BsCpuFill, BsCodeSquare, BsCheck2Square, BsSearch } from "react-icons/bs";
 import { FiShare2 } from "react-icons/fi";
 import SVG from "@components/SVG";
 import { Utilities } from "@lib/types";
@@ -49,7 +48,7 @@ const utilities: Utilities = {
         },
         {
           name: "Raycast",
-          description: "Spotlight replacement & launcher",
+          description: "Extendable productivity launcher",
           Icon: BsCommand,
           link: "https://www.raycast.com/",
         },
@@ -58,12 +57,6 @@ const utilities: Utilities = {
           description: "Open-source password manager",
           Icon: SiBitwarden,
           link: "https://bitwarden.com/",
-        },
-        {
-          name: "mpv",
-          description: "Free, open-source media player",
-          Icon: BsPlayCircleFill,
-          link: "https://mpv.io/",
         },
         {
           name: "Blip",
@@ -108,12 +101,6 @@ const utilities: Utilities = {
           link: "https://git-scm.com/",
         },
         {
-          name: "GitHub CLI",
-          description: "GitHub from the command line",
-          Icon: SiGithub,
-          link: "https://cli.github.com/",
-        },
-        {
           name: "WSL",
           description: "Windows Subsystem for Linux environment",
           Icon: SiLinux,
@@ -148,12 +135,6 @@ const utilities: Utilities = {
           description: "AI-powered search & answer engine",
           Icon: BsSearch,
           link: "https://www.perplexity.ai/",
-        },
-        {
-          name: "DeepSeek",
-          description: "Advanced AI reasoning engine",
-          Icon: BsRobot,
-          link: "https://www.deepseek.com/",
         },
       ],
     },

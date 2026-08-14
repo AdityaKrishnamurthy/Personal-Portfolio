@@ -55,7 +55,7 @@ export const RESUME_PROJECTS: ProjectType[] = [
   {
     id: "multimodal-deepfake",
     name: "Multimodal Deepfake Detector",
-    coverImage: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+    coverImage: "https://images.pexels.com/photos/18548430/pexels-photo-18548430.jpeg?auto=compress&cs=tinysrgb&w=800",
     description:
       "Engineered a multimodal deepfake detector pairing an Xception visual branch and a CNN audio branch, fused via a cross-modal attention gate and trained on FakeAVCeleb plus 4,000 VoxCeleb2 videos. Achieved 94% accuracy and 0.981 ROC-AUC.",
     githubURL: "https://github.com/AdityaKrishnamurthy/Multimodal-Deepfake-Detector",

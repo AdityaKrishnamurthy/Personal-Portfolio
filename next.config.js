@@ -15,6 +15,7 @@ module.exports = withPWA({
   images: {
     domains: [
       "images.unsplash.com",
+      "images.pexels.com",
       "res.cloudinary.com",
       "imgur.com",
       "i.imgur.com",
