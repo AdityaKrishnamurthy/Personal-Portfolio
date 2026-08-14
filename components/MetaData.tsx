@@ -95,11 +95,15 @@ export default function MetaData({
         },
         images: [
           {
-            url: previewImage ?? "",
+            url: previewImage
+              ? (previewImage.startsWith("http")
+                  ? previewImage
+                  : `https://portfolio.adityak.tech${previewImage.startsWith("/") ? "" : "/"}${previewImage}`)
+              : "https://portfolio.adityak.tech/logo.png",
             width: 1200,
             height: 630,
             alt: title,
-            type: "image/jpeg",
+            type: "image/png",
           },
         ],
         siteName: "Aditya K",
