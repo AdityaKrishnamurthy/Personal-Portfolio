@@ -151,7 +151,7 @@ const utilities: Utilities = {
           name: "Claude Code",
           description: "Terminal-native AI agentic coder",
           Icon: BsTerminalFill,
-          link: "https://claude.ai/",
+          link: "https://claude.com/product/claude-code",
         },
         {
           name: "Antigravity",
