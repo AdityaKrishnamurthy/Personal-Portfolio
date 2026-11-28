@@ -14,7 +14,7 @@ export default function StatsCard({
   value,
 }: {
   title: string;
-  value: string;
+  value: string | undefined;
 }) {
   return (
     <motion.div

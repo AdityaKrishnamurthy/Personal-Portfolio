@@ -66,7 +66,7 @@ function ChartSectionHeading({
 
 export default function GitHubActivityGraph() {
   const { isDarkMode } = useDarkMode();
-  const { data: githubActivity } = useSWR(
+  const { data: githubActivity, error } = useSWR(
     "/api/stats/github-contribution",
     fetcher,
   );
@@ -120,7 +120,7 @@ export default function GitHubActivityGraph() {
               />
             </AreaChart>
           ) : (
-            <LoadingAreaChart />
+            <LoadingAreaChart label={error ? "Data unavailable" : undefined} />
           )}
         </ResponsiveContainer>
       </div>
@@ -148,7 +148,7 @@ export default function GitHubActivityGraph() {
               <Bar dataKey="count" fill="#26a641" />
             </BarChart>
           ) : (
-            <LoadingBarChart />
+            <LoadingBarChart label={error ? "Data unavailable" : undefined} />
           )}
         </ResponsiveContainer>
       </div>
@@ -197,7 +197,7 @@ const ContributionCountByDayOfWeekToolTip = ({
   return null;
 };
 
-function LoadingBarChart() {
+function LoadingBarChart({ label = "Loading Data..." }: { label?: string }) {
   const { isDarkMode } = useDarkMode();
 
   const barGraphLoadingData = [
@@ -213,7 +213,7 @@ function LoadingBarChart() {
   return (
     <div className="pointer-events-none relative">
       <div className="grid place-items-center font-semibold text-base sm:text-lg absolute inset-0 z-1">
-        Loading Data...
+        {label}
       </div>
       <BarChart
         width={730}
@@ -241,7 +241,7 @@ function LoadingBarChart() {
   );
 }
 
-function LoadingAreaChart() {
+function LoadingAreaChart({ label = "Loading Data..." }: { label?: string }) {
   const { isDarkMode } = useDarkMode();
 
   const areaChartLoadingData = [
@@ -268,7 +268,7 @@ function LoadingAreaChart() {
   return (
     <div className="pointer-events-none relative">
       <div className="grid place-items-center font-semibold text-base sm:text-lg absolute inset-0 z-1">
-        Loading Data...
+        {label}
       </div>
       <AreaChart
         width={730}

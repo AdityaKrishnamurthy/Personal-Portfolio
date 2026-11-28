@@ -16,7 +16,7 @@ import { SiLeetcode } from "react-icons/si";
 
 type Stats = {
   title: string;
-  value: string;
+  value: string | undefined;
 };
 
 const containerVariants = {
@@ -111,15 +111,18 @@ function LeetCodeDiffBadge({
 export default function Stats() {
   const { isDarkMode } = useDarkMode();
 
-  const { data: github } = useSWR("/api/stats/github", fetcher);
+  const { data: github, error: githubError } = useSWR("/api/stats/github", fetcher);
   const { data: leetcode } = useSWR("/api/stats/leetcode", fetcher);
 
+  // Show a dash on failure instead of an endless loading skeleton
+  const ghValue = (v: number | undefined) => (githubError ? "—" : v?.toLocaleString());
+
   const githubStats: Stats[] = [
-    { title: "Repos", value: github?.repos },
-    { title: "Gists", value: github?.gists },
-    { title: "Followers", value: github?.followers },
-    { title: "Stars", value: github?.githubStars },
-    { title: "Forked", value: github?.forks },
+    { title: "Repos", value: ghValue(github?.repos) },
+    { title: "Gists", value: ghValue(github?.gists) },
+    { title: "Followers", value: ghValue(github?.followers) },
+    { title: "Stars", value: ghValue(github?.githubStars) },
+    { title: "Forked", value: ghValue(github?.forks) },
   ];
 
   return (

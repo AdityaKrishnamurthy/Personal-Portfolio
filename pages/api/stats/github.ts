@@ -5,23 +5,26 @@ export default async function handler(
   _req: NextApiRequest,
   res: NextApiResponse
 ) {
-  const {
-    public_repos: repos,
-    public_gists: gists,
-    followers,
-  } = await fetchGithub();
-  const { githubStars, forks } = await getGithubStarsAndForks();
+  try {
+    const [profile, { githubStars, forks }] = await Promise.all([
+      fetchGithub(),
+      getGithubStarsAndForks(),
+    ]);
 
-  res.setHeader(
-    "Cache-Control",
-    "public, s-maxage=86400, stale-while-revalidate=43200"
-  );
-
-  return res.status(200).json({
-    repos,
-    gists,
-    followers,
-    githubStars,
-    forks,
-  });
+    res.setHeader(
+      "Cache-Control",
+      "public, s-maxage=3600, stale-while-revalidate=86400"
+    );
+    return res.status(200).json({
+      repos: profile.public_repos,
+      gists: profile.public_gists,
+      followers: profile.followers,
+      githubStars,
+      forks,
+    });
+  } catch (error) {
+    console.error("GitHub stats fetch failed:", error);
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(502).json({ error: "Unable to fetch GitHub stats" });
+  }
 }

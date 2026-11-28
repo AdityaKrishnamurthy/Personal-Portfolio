@@ -63,7 +63,7 @@ interface MonkeyTypeData {
     acc: number;
     consistency: number;
   } | null;
-  trendResults: TrendPoint[];
+  trendResults: TrendPoint[] | null;
   leaderboardRank: number | null;
 }
 
@@ -97,7 +97,8 @@ const containerVariants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.06 } },
 };
-function MonkeyStatsCard({
+
+function MonkeyStatsCard({
   title,
   value,
 }: {
@@ -232,10 +233,22 @@ function ChartSectionHeading({
 function PersonalBestCard({
   mode,
   pb,
+  settled,
 }: {
   mode: string;
   pb: PersonalBest | null | undefined;
+  settled: boolean;
 }) {
+  if (!pb && settled) {
+    return (
+      <div className="bg-white dark:bg-darkSecondary border border-gray-200 dark:border-neutral-800 p-6 shadow-sm">
+        <p className="text-[10px] font-mono tracking-[0.35em] uppercase text-gray-500 dark:text-gray-400 mb-4">
+          {mode}
+        </p>
+        <p className="text-sm text-gray-500 dark:text-gray-400">No record available.</p>
+      </div>
+    );
+  }
   if (!pb) {
     return (
       <div className="bg-white dark:bg-darkSecondary border border-gray-200 dark:border-neutral-800 p-6 shadow-sm">
@@ -383,14 +396,16 @@ const TrendTooltip = ({
 /* ── Loading charts ── */
 function LoadingBarChart({
   data,
+  label = "Loading Data...",
 }: {
   data: { mode: string; value: number }[];
+  label?: string;
 }) {
   const { isDarkMode } = useDarkMode();
   return (
     <div className="pointer-events-none relative">
       <div className="grid place-items-center font-semibold text-base sm:text-lg absolute inset-0 z-1">
-        Loading Data...
+        {label}
       </div>
       <BarChart
         width={730}
@@ -411,7 +426,7 @@ function LoadingBarChart({
   );
 }
 
-function LoadingAreaChart() {
+function LoadingAreaChart({ label = "Loading Data..." }: { label?: string }) {
   const { isDarkMode } = useDarkMode();
   const placeholderData = Array.from({ length: 10 }, (_, i) => ({
     index: i + 1,
@@ -420,7 +435,7 @@ function LoadingAreaChart() {
   return (
     <div className="pointer-events-none relative">
       <div className="grid place-items-center font-semibold text-base sm:text-lg absolute inset-0 z-1">
-        Loading Data...
+        {label}
       </div>
       <AreaChart
         width={730}
@@ -449,7 +464,7 @@ function LoadingAreaChart() {
 /* ── Main Component ── */
 export default function MonkeyTypeStats() {
   const { isDarkMode } = useDarkMode();
-  const { data } = useSWR<MonkeyTypeData>("/api/stats/monkeytype", fetcher, {
+  const { data, error } = useSWR<MonkeyTypeData>("/api/stats/monkeytype", fetcher, {
     revalidateOnFocus: false,
     revalidateOnReconnect: false,
     dedupingInterval: 86400000,
@@ -473,7 +488,7 @@ export default function MonkeyTypeStats() {
       ? Math.round((stats.completedTests / stats.startedTests) * 100)
       : null;
 
-  const overviewStats: { title: string; value: string | null }[] = [
+  const overviewStats: { title: string; value: string | null }[] = ([
     { title: "Best WPM", value: bestWpm != null ? `${bestWpm}` : null },
     { title: "Best Accuracy", value: bestAcc != null ? `${bestAcc}%` : null },
     {
@@ -488,7 +503,11 @@ export default function MonkeyTypeStats() {
       title: "Time Typing",
       value: stats ? formatTime(stats.timeTyping) : null,
     },
-  ];
+  ] as { title: string; value: string | null }[]).map((s) => ({
+    ...s,
+    // Once loaded (or failed), show a dash rather than an endless skeleton
+    value: s.value ?? (data || error ? "—" : null),
+  }));
 
   // Chart data
   const wpmChartData = pb
@@ -604,9 +623,9 @@ export default function MonkeyTypeStats() {
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <PersonalBestCard mode="15 Seconds" pb={pb?.time15} />
-          <PersonalBestCard mode="30 Seconds" pb={pb?.time30} />
-          <PersonalBestCard mode="60 Seconds" pb={pb?.time60} />
+          <PersonalBestCard mode="15 Seconds" pb={pb?.time15} settled={!!(data || error)} />
+          <PersonalBestCard mode="30 Seconds" pb={pb?.time30} settled={!!(data || error)} />
+          <PersonalBestCard mode="60 Seconds" pb={pb?.time60} settled={!!(data || error)} />
         </div>
       </div>
 
@@ -677,7 +696,9 @@ export default function MonkeyTypeStats() {
               />
             </AreaChart>
           ) : (
-            <LoadingAreaChart />
+            <LoadingAreaChart
+              label={data || error ? "Recent test data unavailable" : undefined}
+            />
           )}
         </ResponsiveContainer>
       </div>
@@ -712,7 +733,7 @@ export default function MonkeyTypeStats() {
                 <Bar dataKey="wpm" fill="#e2b714" radius={[3, 3, 0, 0]} />
               </BarChart>
             ) : (
-              <LoadingBarChart data={loadingData} />
+              <LoadingBarChart data={loadingData} label={error ? "Data unavailable" : undefined} />
             )}
           </ResponsiveContainer>
         </div>
@@ -754,7 +775,7 @@ export default function MonkeyTypeStats() {
                 />
               </BarChart>
             ) : (
-              <LoadingBarChart data={loadingData} />
+              <LoadingBarChart data={loadingData} label={error ? "Data unavailable" : undefined} />
             )}
           </ResponsiveContainer>
         </div>

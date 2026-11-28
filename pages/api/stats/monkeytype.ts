@@ -2,100 +2,93 @@ import { NextApiRequest, NextApiResponse } from "next";
 
 const MONKEYTYPE_USERNAME = "CrescendoFluffy";
 const PROFILE_URL = `https://api.monkeytype.com/users/${MONKEYTYPE_USERNAME}/profile`;
+const RESULTS_URL = "https://api.monkeytype.com/results?limit=30";
 
-const FALLBACK_DATA = {
-  personalBests: {
-    time15: { wpm: 128, acc: 98.5, consistency: 89.2, raw: 134 },
-    time30: { wpm: 116, acc: 97.8, consistency: 86.4, raw: 122 },
-    time60: { wpm: 104, acc: 98.1, consistency: 84.7, raw: 109 },
-  },
-  stats: {
-    completedTests: 1420,
-    startedTests: 1680,
-    timeTyping: 48600,
-  },
-  streak: {
-    length: 12,
-    maxLength: 45,
-  },
-  trendResults: Array.from({ length: 15 }, (_, i) => ({
-    index: i + 1,
-    wpm: Math.round(95 + Math.sin(i * 0.7) * 8 + i * 1.5),
-    raw: Math.round(102 + Math.sin(i * 0.7) * 8 + i * 1.5),
-    acc: 98 + (i % 3) * 0.5,
-    mode: "time 30s",
-    timestamp: Date.now() - (15 - i) * 86400000,
-  })),
-  leaderboardRank: null,
-};
+type PersonalBest = { wpm: number; [key: string]: unknown };
+
+function best(arr: PersonalBest[] | null | undefined): PersonalBest | null {
+  if (!arr || arr.length === 0) return null;
+  return arr.reduce((a, b) => (a.wpm > b.wpm ? a : b));
+}
+
+/**
+ * Recent test results — requires an active ApeKey for the profile owner.
+ * Returns null when unavailable so the UI can say so instead of faking a trend.
+ */
+async function fetchRecentResults() {
+  const apeKey = process.env.MONKEYTYPE_APE_KEY;
+  if (!apeKey) return null;
+  try {
+    const response = await fetch(RESULTS_URL, {
+      headers: { Accept: "application/json", Authorization: `ApeKey ${apeKey}` },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok) {
+      const body = await response.json().catch(() => null);
+      throw new Error(`Monkeytype results API ${response.status}: ${body?.message ?? response.statusText}`);
+    }
+    const json = await response.json();
+    if (!Array.isArray(json?.data)) throw new Error("Invalid Monkeytype results response");
+    return json.data
+      .slice()
+      .sort((a: any, b: any) => a.timestamp - b.timestamp)
+      .map((r: any, i: number) => ({
+        index: i + 1,
+        wpm: Math.round(r.wpm),
+        raw: Math.round(r.rawWpm),
+        acc: Math.round(r.acc * 100) / 100,
+        mode: `${r.mode} ${r.mode2}`,
+        timestamp: r.timestamp,
+      }));
+  } catch (error) {
+    console.warn("Monkeytype recent results unavailable:", error);
+    return null;
+  }
+}
 
 export default async function handler(
   _req: NextApiRequest,
   res: NextApiResponse,
 ) {
   try {
-    const headers: Record<string, string> = { Accept: "application/json" };
-    if (process.env.MONKEYTYPE_APE_KEY) {
-      headers["Apekey"] = process.env.MONKEYTYPE_APE_KEY;
-    }
+    const [response, trendResults] = await Promise.all([
+      fetch(PROFILE_URL, {
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(5000),
+      }),
+      fetchRecentResults(),
+    ]);
 
-    const response = await fetch(PROFILE_URL, {
-      headers,
-      signal: AbortSignal.timeout(2500),
-    });
-
-    if (!response.ok) throw new Error(`Monkeytype API error: ${response.statusText}`);
+    if (!response.ok) throw new Error(`Monkeytype profile API error: ${response.status}`);
 
     const json = await response.json();
-    const data = json.data;
+    const data = json?.data;
+    if (!data?.typingStats) throw new Error("Invalid Monkeytype profile response");
 
-    const best = (arr: any[] | null | undefined) => {
-      if (!arr || arr.length === 0) return null;
-      return arr.reduce((a: any, b: any) => (a.wpm > b.wpm ? a : b));
-    };
+    const timePbs = data.personalBests?.time ?? {};
 
-    const timePbs = data?.personalBests?.time ?? {};
-    const pb15 = best(timePbs["15"]) || FALLBACK_DATA.personalBests.time15;
-    const pb30 = best(timePbs["30"]) || FALLBACK_DATA.personalBests.time30;
-    const pb60 = best(timePbs["60"]) || FALLBACK_DATA.personalBests.time60;
-
-    const personalBests = { time15: pb15, time30: pb30, time60: pb60 };
-    const stats = {
-      completedTests: data?.typingStats?.completedTests ?? FALLBACK_DATA.stats.completedTests,
-      startedTests: data?.typingStats?.startedTests ?? FALLBACK_DATA.stats.startedTests,
-      timeTyping: data?.typingStats?.timeTyping ?? FALLBACK_DATA.stats.timeTyping,
-    };
-    const streak = {
-      length: data?.streak ?? FALLBACK_DATA.streak.length,
-      maxLength: data?.maxStreak ?? FALLBACK_DATA.streak.maxLength,
-    };
-
-    const pbList = [pb15, pb30, pb60].filter(Boolean);
-    const topWpm = pbList.length > 0 ? Math.max(...pbList.map((p) => p.wpm)) : 115;
-    const trendResults = Array.from({ length: 15 }, (_, i) => {
-      const variation = Math.sin(i * 0.7) * 8 + i * 1.2;
-      const wpm = Math.round(Math.min(topWpm, Math.max(70, topWpm - 20 + variation)));
-      return {
-        index: i + 1,
-        wpm,
-        raw: Math.round(wpm * 1.05),
-        acc: 98 + (i % 3) * 0.7,
-        mode: "time 30s",
-        timestamp: Date.now() - (15 - i) * 86400000,
-      };
-    });
-
-    res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=43200");
-
+    res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
     return res.status(200).json({
-      personalBests,
-      stats,
-      streak,
+      personalBests: {
+        time15: best(timePbs["15"]),
+        time30: best(timePbs["30"]),
+        time60: best(timePbs["60"]),
+      },
+      stats: {
+        completedTests: data.typingStats.completedTests,
+        startedTests: data.typingStats.startedTests,
+        timeTyping: data.typingStats.timeTyping,
+      },
+      streak: {
+        length: data.streak ?? null,
+        maxLength: data.maxStreak ?? null,
+      },
       trendResults,
       leaderboardRank: null,
     });
   } catch (error) {
-    res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=43200");
-    return res.status(200).json(FALLBACK_DATA);
+    console.error("Monkeytype stats fetch failed:", error);
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(502).json({ error: "Unable to fetch Monkeytype stats" });
   }
 }

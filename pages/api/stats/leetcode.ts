@@ -2,15 +2,7 @@ import { NextApiRequest, NextApiResponse } from "next";
 
 const LEETCODE_USERNAME = "AdityaK61";
 
-// Accurate baseline values for AdityaK61
-const BASELINE_STATS = {
-  totalSolved: 126,
-  easySolved: 88,
-  mediumSolved: 37,
-  hardSolved: 1,
-  ranking: 1334840,
-  profileUrl: `https://leetcode.com/u/${LEETCODE_USERNAME}/`,
-};
+const PROFILE_URL = `https://leetcode.com/u/${LEETCODE_USERNAME}/`;
 
 interface LeetCodeStatsResponse {
   totalSolved: number;
@@ -74,8 +66,8 @@ async function fetchFromGraphQL(): Promise<LeetCodeStatsResponse> {
     easySolved: getCount("Easy"),
     mediumSolved: getCount("Medium"),
     hardSolved: getCount("Hard"),
-    ranking: user.profile?.ranking ?? BASELINE_STATS.ranking,
-    profileUrl: BASELINE_STATS.profileUrl,
+    ranking: user.profile?.ranking ?? null,
+    profileUrl: PROFILE_URL,
   };
 }
 
@@ -97,17 +89,18 @@ async function fetchFromRestProxy(): Promise<LeetCodeStatsResponse> {
   }
 
   const json = await response.json();
-  if (json.totalSolved === undefined) {
+  const numbers = [json.totalSolved, json.easySolved, json.mediumSolved, json.hardSolved];
+  if (numbers.some((n) => typeof n !== "number")) {
     throw new Error("Invalid response format from LeetCode proxy");
   }
 
   return {
-    totalSolved: Number(json.totalSolved) || BASELINE_STATS.totalSolved,
-    easySolved: Number(json.easySolved) || BASELINE_STATS.easySolved,
-    mediumSolved: Number(json.mediumSolved) || BASELINE_STATS.mediumSolved,
-    hardSolved: Number(json.hardSolved) || BASELINE_STATS.hardSolved,
-    ranking: Number(json.ranking) || BASELINE_STATS.ranking,
-    profileUrl: BASELINE_STATS.profileUrl,
+    totalSolved: json.totalSolved,
+    easySolved: json.easySolved,
+    mediumSolved: json.mediumSolved,
+    hardSolved: json.hardSolved,
+    ranking: typeof json.ranking === "number" ? json.ranking : null,
+    profileUrl: PROFILE_URL,
   };
 }
 
@@ -136,13 +129,10 @@ export default async function handler(
     );
     return res.status(200).json(proxyStats);
   } catch (proxyErr) {
-    console.warn("LeetCode REST proxy fetch failed, using baseline fallback:", proxyErr);
+    console.warn("LeetCode REST proxy fetch failed, no sources left:", proxyErr);
   }
 
-  // Tier 3: Return verified baseline fallback (no caching on complete failure)
-  res.setHeader(
-    "Cache-Control",
-    "no-cache, no-store, max-age=0, must-revalidate"
-  );
-  return res.status(200).json(BASELINE_STATS);
+  // Both sources failed: report the failure rather than show stale/made-up numbers
+  res.setHeader("Cache-Control", "no-store");
+  return res.status(502).json({ error: "Unable to fetch LeetCode stats" });
 }

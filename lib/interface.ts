@@ -153,7 +153,7 @@ export interface IGitHubRepositoriesAPIResponse {
 export interface IContributionDay {
   contributionCount: number;
   date: string;
-  shortDate: string;
+  shortDate?: string;
 }
 
 export interface IWeek {
