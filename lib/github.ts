@@ -40,10 +40,8 @@ export async function getGithubStarsAndForks() {
     (acc: number, repo: GithubRepo) => acc + (repo["stargazers_count"] || 0),
     0
   );
-  const forks = mineRepos.reduce(
-    (acc: number, repo: GithubRepo) => acc + (repo["forks_count"] || 0),
-    0
-  );
+  // Number of repos the user has forked from others
+  const forks = userRepos.length - mineRepos.length;
   return { githubStars, forks };
 }
 
