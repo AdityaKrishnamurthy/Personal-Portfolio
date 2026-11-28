@@ -13,12 +13,10 @@ import moment from "moment";
 
 const GITHUB_USERNAME = "AdityaKrishnamurthy";
 
-const headers = new Headers({
-  Authorization: process.env.GITHUB_TOKEN
-    ? `token ${process.env.GITHUB_TOKEN}`
-    : "",
-  "User-Agent": "Portfolio-App",
-});
+const headers = new Headers({ "User-Agent": "Portfolio-App" });
+if (process.env.GITHUB_TOKEN) {
+  headers.set("Authorization", `token ${process.env.GITHUB_TOKEN}`);
+}
 
 export async function fetchGithub(): Promise<IGitHubProfileResponse> {
   try {

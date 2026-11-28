@@ -15,7 +15,7 @@ const CONTENT_SECURITY_POLICY = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self' data:",
-  "connect-src 'self' api.github.com api.monkeytype.com leetcode.com alfa-leetcode-api.onrender.com api.emailjs.com",
+  "connect-src 'self' github-contributions-api.jogruber.de api.github.com api.monkeytype.com leetcode.com alfa-leetcode-api.onrender.com api.emailjs.com",
   "frame-ancestors 'self'",
 ].join("; ");
 
