@@ -77,7 +77,7 @@ const siteConfig = {
       rolePrefix: "Computer Science Student (AIML) at",
       companyName: "Jain University",
       companyUrl: "https://www.jainuniversity.ac.in",
-      roleSuffix: UNIFIED_BIO,
+      roleSuffix: "I study Computer Science (AI & ML) at Jain University and enjoy building full-stack applications. I work with React, Python, and Java on projects ranging from collaborative tools to AI workflows and interactive dashboards.",
       primaryCta: {
         label: "View Resume",
         url: "https://drive.google.com/drive/folders/1eFGILaO9bsE5mEp-7IabAaIT5CqjUGxU?usp=sharing",

@@ -20,13 +20,13 @@ import { FaJava } from "react-icons/fa";
 
 const skills: SkillType[] = [
   {
-    name: "Java",
-    Icon: FaJava,
+    name: "Python",
+    Icon: SiPython,
     category: "Languages",
   },
   {
-    name: "Python",
-    Icon: SiPython,
+    name: "Java",
+    Icon: FaJava,
     category: "Languages",
   },
   {
