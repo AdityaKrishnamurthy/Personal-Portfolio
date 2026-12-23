@@ -5,7 +5,7 @@ interface PageHeaderProps {
   /** Large background watermark text, e.g. "about" or "/uses" */
   watermark: string;
   /** Mono eyebrow label above the title, e.g. "Profile — 001" */
-  eyebrow: string;
+  eyebrow?: string;
   /** Page title rendered as h1 */
   title: string;
   /** Description rendered with left-border accent below the title */
@@ -40,17 +40,19 @@ export default function PageHeader({
       <div className="relative max-w-7xl mx-auto z-10">
         {/* Header */}
         <div className="space-y-4 mb-12 max-w-2xl">
-          <motion.div
-            initial={{ opacity: 0, x: -16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.4 }}
-            className="flex items-center gap-3"
-          >
-            <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
-            <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-500 dark:text-gray-500">
-              {eyebrow}
-            </span>
-          </motion.div>
+          {eyebrow && (
+            <motion.div
+              initial={{ opacity: 0, x: -16 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.4 }}
+              className="flex items-center gap-3"
+            >
+              <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
+              <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-500 dark:text-gray-500">
+                {eyebrow}
+              </span>
+            </motion.div>
+          )}
 
           <motion.h1
             initial={{ opacity: 0, y: 20 }}

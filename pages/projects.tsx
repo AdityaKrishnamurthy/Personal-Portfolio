@@ -37,17 +37,16 @@ export default function Projects({
 
       <PageHeader
         watermark="work"
-        eyebrow="Projects — 001"
         title="Projects"
-        description="A selection of software engineering projects, web applications, and machine learning models."
+        description="Full-stack apps, data pipelines, and applied AI projects. Open a live demo or explore the code."
         className="pb-24"
       >
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-40px" }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          viewport={{ once: true }}
+          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
         >
           {visible.map((project) => (
             <Project

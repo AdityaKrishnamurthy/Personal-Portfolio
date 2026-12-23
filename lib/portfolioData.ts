@@ -40,77 +40,235 @@ export const RESUME_CERTIFICATES: CertificateType[] = [
   },
 ];
 
-export const RESUME_PROJECTS: ProjectType[] = [
+export const PROJECTS: ProjectType[] = [
   {
-    id: "zonetimes",
-    name: "ZoneTimes — World Clock & Timezone Converter",
-    coverImage: "/projects/zonetimes.jpg",
-    description:
-      "Built a responsive world clock and timezone converter web app featuring city/IANA search, DD-MM-YYYY date conversion, and custom clock grid persistence using localStorage and native JavaScript Intl APIs.",
-    githubURL: "https://github.com/AdityaKrishnamurthy/ZoneTimes",
-    previewURL: "https://zonetimes.netlify.app",
-    tools: ["HTML5", "CSS3", "JavaScript", "Intl API", "localStorage"],
-    pinned: true,
+    "id": "teamflow",
+    "name": "TeamFlow",
+    "coverImage": "/projects/teamflow.webp",
+    "description": "A collaborative Kanban board with drag-and-drop tasks, role-based access, and live updates. Version checks surface conflicts when teammates edit the same card.",
+    "githubURL": "https://github.com/AdityaKrishnamurthy/TeamFlow",
+    "previewURL": "https://teamflow-ecru-phi.vercel.app/",
+    "tools": [
+      "Next.js",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "pinned": true
   },
   {
-    id: "multimodal-deepfake",
-    name: "Multimodal Deepfake Detector",
-    coverImage: "/projects/multimodal-deepfake.jpg",
-    description:
-      "Engineered a multimodal deepfake detector pairing an Xception visual branch and a CNN audio branch, fused via a cross-modal attention gate and trained on FakeAVCeleb plus 4,000 VoxCeleb2 videos. Achieved 94% accuracy and 0.981 ROC-AUC.",
-    githubURL: "https://github.com/AdityaKrishnamurthy/Multimodal-Deepfake-Detector",
-    previewURL: null,
-    tools: ["Python", "PyTorch", "Xception", "CNN", "OpenCV"],
-    pinned: true,
+    "id": "stillroom",
+    "name": "Stillroom",
+    "coverImage": "/projects/stillroom.webp",
+    "description": "A home goods storefront with a searchable catalog, cart, simulated checkout, order tracking, and an admin dashboard for inventory and fulfillment.",
+    "githubURL": "https://github.com/AdityaKrishnamurthy/Java-fullstack-ecommerce",
+    "previewURL": "https://stillroom-store.vercel.app/",
+    "tools": [
+      "Java",
+      "Spring Boot",
+      "React",
+      "MongoDB"
+    ],
+    "pinned": true
   },
   {
-    id: "study-assistant",
-    name: "Study Assistant — AI Flashcards & Quizzes",
-    coverImage: "/projects/study-assistant.jpg",
-    description:
-      "Architected an interactive learning app in Next.js (App Router) supporting 3 study modes: 3D Flashcards, Self-Retrieval Quizzes, and Concept Checklists. Engineered a 5-tier resilient AI fallback backend (Groq, Gemini, NVIDIA NIM).",
-    githubURL: "https://github.com/AdityaKrishnamurthy/Study-Assistant",
-    previewURL: null,
-    tools: ["Next.js", "TypeScript", "Tailwind CSS", "Groq", "Gemini"],
-    pinned: true,
+    "id": "credit-risk",
+    "name": "Credit Risk",
+    "coverImage": "/projects/credit-risk.webp",
+    "description": "A calibrated credit-default model with DuckDB features and SHAP explanations. Explore synthetic applicants and compare approval thresholds in Streamlit.",
+    "githubURL": "https://github.com/AdityaKrishnamurthy/Credit-Risk",
+    "previewURL": "https://adityak-credit-risk.streamlit.app/",
+    "tools": [
+      "Python",
+      "DuckDB",
+      "LightGBM",
+      "Streamlit"
+    ],
+    "pinned": true
   },
   {
-    id: "interviewiq",
-    name: "InterviewIQ — Adaptive AI Technical Interview Platform",
-    coverImage: "/projects/interviewiq.webp",
-    description:
-      "Built an adaptive AI technical interview platform that parses resume and job-description PDFs, cross-examines claimed skills against JD requirements, and adjusts question difficulty in real time across Google, Amazon, and Startup interviewer personas. Features JWT auth, Groq/Gemini AI fallback, interview memory for weak-point retesting, a truthfulness auditor with skill-confidence reports, and multimodal voice interaction via the Web Speech API.",
-    githubURL: "https://github.com/AdityaKrishnamurthy/InterviewIQ",
-    previewURL: null,
-    tools: ["React", "Vite", "Node.js", "Express", "MongoDB"],
-    pinned: true,
+    "id": "wayfarer",
+    "name": "Wayfarer",
+    "coverImage": "/projects/wayfarer.webp",
+    "description": "A travel planner that turns a plain-language brief into an itinerary and itemized budget, using live Google Flights and Hotels listings through SerpApi.",
+    "githubURL": "https://github.com/AdityaKrishnamurthy/Wayfarer",
+    "previewURL": "https://wayfarer-swart-iota.vercel.app/",
+    "tools": [
+      "React",
+      "FastAPI",
+      "Groq",
+      "SerpApi"
+    ],
+    "pinned": true
   },
   {
-    id: "gestara-ai",
-    name: "Gestara AI — Indian Sign Language Interpreter",
-    coverImage: "/projects/gestara-ai.jpg",
-    description:
-      "Developed an Indian Sign Language interpreter featuring real-time Sign-to-Text and Text-to-Sign translation powered by MediaPipe hand landmarkers, TensorFlow, and a Flask backend with gesture autocomplete.",
-    githubURL: "https://github.com/AdityaKrishnamurthy/Gestara-AI",
-    previewURL: null,
-    tools: ["Python", "Flask", "MediaPipe", "TensorFlow", "OpenCV"],
-    pinned: true,
+    "id": "reach-inbox",
+    "name": "Reach-Inbox",
+    "coverImage": "/projects/reach-inbox.webp",
+    "description": "An email scheduler with CSV recipient import, Google sign-in, sender quotas, and restart-safe job scheduling. The hosted worker sends through Resend.",
+    "githubURL": "https://github.com/AdityaKrishnamurthy/Reach-Inbox",
+    "previewURL": "https://reach-inbox-lilac-one.vercel.app/",
+    "tools": [
+      "Next.js",
+      "Express",
+      "PostgreSQL",
+      "BullMQ",
+      "Redis"
+    ],
+    "pinned": true
   },
   {
-    id: "devnovate",
-    name: "Devnovate — MERN Stack Blogging Platform",
-    coverImage: "/projects/devnovate.jpg",
-    description:
-      "Collaborated in a 3-member team to build Devnovate, a MERN stack blogging platform supporting full CRUD operations, Markdown editing, SEO slug routing, user KPI analytics, dual-database engine, and admin moderation.",
-    githubURL: "https://github.com/AdityaKrishnamurthy/Devnovate",
-    previewURL: null,
-    tools: ["React", "Node.js", "Express", "MongoDB", "JWT"],
-    pinned: true,
+    "id": "claimchain",
+    "name": "ClaimChain",
+    "coverImage": "/projects/claimchain.webp",
+    "description": "Extracts checkable claims from articles, finds Wikipedia sources, and returns verdicts with verbatim excerpts readers can verify.",
+    "githubURL": "https://github.com/AdityaKrishnamurthy/ClaimChain",
+    "previewURL": "https://claim-chain-ashen.vercel.app/",
+    "tools": [
+      "Next.js",
+      "TypeScript",
+      "Groq",
+      "Wikipedia API"
+    ],
+    "pinned": false
   },
+  {
+    "id": "interviewiq",
+    "name": "InterviewIQ",
+    "coverImage": "/projects/interviewiq.webp",
+    "description": "An interview simulator that adapts questions to a resume and job description, supports voice answers, and retests areas that need practice.",
+    "githubURL": "https://github.com/AdityaKrishnamurthy/InterviewIQ",
+    "previewURL": "https://interviewiq-yb5d.onrender.com/",
+    "tools": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "competitor-autopsy",
+    "name": "Competitor Autopsy",
+    "coverImage": "/projects/competitor-autopsy.webp",
+    "description": "Compares competing products using quotes verified against fetched pages. Browse a cited comparison matrix and export a Markdown report.",
+    "githubURL": "https://github.com/AdityaKrishnamurthy/Competitor-Autopsy",
+    "previewURL": "https://competitor-autopsy.onrender.com/",
+    "tools": [
+      "TypeScript",
+      "React",
+      "Express",
+      "Groq"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "intrusion-detection",
+    "name": "Network Intrusion Detection",
+    "coverImage": "/projects/intrusion-detection.webp",
+    "description": "A Kafka pipeline for scoring network flows with Isolation Forest. The hosted Streamlit replay visualizes flagged traffic and throughput on sample data.",
+    "githubURL": "https://github.com/AdityaKrishnamurthy/RealTime-Intrusion-Detection",
+    "previewURL": "https://realtime-intrusion-detection.streamlit.app/",
+    "tools": [
+      "Python",
+      "Kafka",
+      "scikit-learn",
+      "Streamlit"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "recoverx",
+    "name": "RecoverX",
+    "coverImage": "/projects/recoverx.webp",
+    "description": "A Razorpay Buildathon prototype that diagnoses failed payments and abandoned checkouts, runs bounded recovery workflows, and records decisions in an audit trail.",
+    "githubURL": "https://github.com/AdityaKrishnamurthy/RecoverX",
+    "previewURL": "https://recoverx-ebon.vercel.app/",
+    "tools": [
+      "Next.js",
+      "Inngest",
+      "Prisma",
+      "Turso"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "multimodal-deepfake",
+    "name": "Multimodal Deepfake Detector",
+    "coverImage": "/projects/multimodal-deepfake.jpg",
+    "description": "A university team project that combines video and audio classifiers with cross-modal attention. Reached 94% accuracy on 2,846 samples from unseen identities.",
+    "githubURL": "https://github.com/AdityaKrishnamurthy/Multimodal-deepfake-detector",
+    "previewURL": null,
+    "tools": [
+      "Python",
+      "TensorFlow",
+      "Xception",
+      "OpenCV"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "multi-agent-debate",
+    "name": "Multi-Agent Debate",
+    "coverImage": "/projects/multi-agent-debate.webp",
+    "description": "AI advocates argue opposing sides while a critic audits claims and a judge issues a verdict. Arguments stream into the browser round by round.",
+    "githubURL": "https://github.com/AdityaKrishnamurthy/Multi-Agent-Debate",
+    "previewURL": "https://multi-agent-debate-eta.vercel.app/",
+    "tools": [
+      "Next.js",
+      "FastAPI",
+      "Python",
+      "PostgreSQL"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "agent-ledger",
+    "name": "Agent Ledger",
+    "coverImage": "/projects/agent-ledger.webp",
+    "description": "A desktop utility that reads local coding-agent logs and tallies sessions, tokens, and estimated API cost.",
+    "githubURL": "https://github.com/AdityaKrishnamurthy/AgentLedger",
+    "previewURL": null,
+    "tools": [
+      "Rust",
+      "Desktop"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "study-assistant",
+    "name": "Study Assistant",
+    "coverImage": "/projects/study-assistant.jpg",
+    "description": "Turns study material into flashcards, self-retrieval quizzes, and concept checklists, with session persistence and missed-question review.",
+    "githubURL": "https://github.com/AdityaKrishnamurthy/Study-Assistant",
+    "previewURL": "https://study-assistant-murex.vercel.app/",
+    "tools": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Groq"
+    ],
+    "pinned": false
+  },
+  {
+    "id": "gestara-ai",
+    "name": "Gestara AI",
+    "coverImage": "/projects/gestara-ai.jpg",
+    "description": "An Indian Sign Language project that recognizes gestures from camera input and converts text into animated signs.",
+    "githubURL": "https://github.com/AdityaKrishnamurthy/Gestara-AI",
+    "previewURL": null,
+    "tools": [
+      "Python",
+      "Flask",
+      "MediaPipe",
+      "TensorFlow"
+    ],
+    "pinned": false
+  }
 ];
 
 export function getProjects() {
-  return { projects: RESUME_PROJECTS, error: false };
+  return { projects: PROJECTS, error: false };
 }
 
 export function getCertificates() {
