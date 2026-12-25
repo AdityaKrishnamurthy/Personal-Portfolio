@@ -9,13 +9,21 @@ export type AnimatedTAGProps = {
   infinity?: boolean;
 };
 
+export type ProjectImageType = {
+  src: string;
+  caption?: string;
+};
+
 export type ProjectType = {
   id: string;
   name: string;
   coverImage: string;
+  fullImage?: string;
+  gallery?: ProjectImageType[];
   description: string;
   githubURL: string;
   previewURL?: string | null;
+  previewLabel?: string;
   tools?: string[];
   pinned?: boolean;
 };
